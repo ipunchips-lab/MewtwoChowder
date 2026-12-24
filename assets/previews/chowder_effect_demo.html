@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Single compact control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Style visuel">
+        <button data-mode="plaid" class="mode-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] transition-colors cursor-pointer">Chowder (Plaid)</button>
+        <button data-mode="cosmic" class="mode-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] transition-colors cursor-pointer">Cosmique (LoL)</button>
+        <button data-mode="halftone" class="mode-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] transition-colors cursor-pointer">Spider-Verse</button>
+        <button data-mode="portal" class="mode-btn px-2.5 py-1 rounded-md border border-[var(--card-border)] transition-colors cursor-pointer">Portail</button>
+      </div>
+      <div class="flex items-center gap-2 text-[var(--muted-foreground)]">
+        <button id="toggle-play" class="px-2 py-1 rounded-md border border-[var(--card-border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">Pause</button>
+        <span class="hidden sm:inline">Glisser pour tester</span>
+      </div>
+    </div>
+
+    <!-- Side-by-side comparison canvas -->
+    <div class="relative w-full">
+      <canvas id="demo" class="w-full block rounded-lg border border-[var(--card-border)] cursor-grab active:cursor-grabbing" style="height: 250px;"></canvas>
+    </div>
+
+    <!-- Subtle caption -->
+    <div class="flex flex-wrap justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span>À gauche : <strong class="text-[var(--foreground)] font-medium">UV classiques</strong> — la texture tourne et bouge avec l'objet.</span>
+      <span>À droite : <strong class="text-[var(--foreground)] font-medium">Screen-Space UV</strong> — l'objet agit comme une fenêtre sur une texture fixe.</span>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('demo');
+    const ctx = canvas.getContext('2d');
+    const playBtn = document.getElementById('toggle-play');
+    const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+
+    let mode = 'plaid';
+    let playing = true;
+    let time = 0;
+    let lastTs = 0;
+
+    // Interactive drag offset (normalized -1..1)
+    let dragging = false;
+    let dragOffset = { x: 0, y: 0 };
+    let pointerStart = null;
+    let dragStart = null;
+
+    // Offscreen pattern textures (generated once for crisp, fast rendering)
+    const textures = {};
+
+    function createCanvas(w, h) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      return c;
+    }
+
+    function buildTextures() {
+      // 1. Classic Chowder Plaid
+      const plaid = createCanvas(96, 96);
+      const pctx = plaid.getContext('2d');
+      pctx.fillStyle = '#5b2c6f';
+      pctx.fillRect(0, 0, 96, 96);
+      pctx.fillStyle = '#8e44ad';
+      pctx.fillRect(0, 0, 48, 96);
+      pctx.fillStyle = 'rgba(241, 196, 15, 0.55)';
+      pctx.fillRect(0, 14, 96, 10);
+      pctx.fillRect(14, 0, 10, 96);
+      pctx.fillStyle = 'rgba(231, 76, 60, 0.45)';
+      pctx.fillRect(0, 58, 96, 18);
+      pctx.fillRect(58, 0, 18, 96);
+      pctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+      pctx.fillRect(0, 38, 96, 3);
+      pctx.fillRect(38, 0, 3, 96);
+      textures.plaid = plaid;
+
+      // 2. Cosmic Nebula + Stars
+      const cosmic = createCanvas(240, 240);
+      const cctx = cosmic.getContext('2d');
+      cctx.fillStyle = '#07061a';
+      cctx.fillRect(0, 0, 240, 240);
+
+      const blobs = [
+        [60, 70, 95, 'rgba(138, 43, 226, 0.55)'],
+        [180, 145, 110, 'rgba(0, 191, 255, 0.42)'],
+        [130, 40, 80, 'rgba(255, 20, 147, 0.35)'],
+        [45, 195, 90, 'rgba(72, 61, 139, 0.55)']
+      ];
+      for (const [x, y, r, col] of blobs) {
+        const g = cctx.createRadialGradient(x, y, 4, x, y, r);
+        g.addColorStop(0, col);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        cctx.fillStyle = g;
+        cctx.fillRect(0, 0, 240, 240);
+      }
+
+      // Deterministic stars
+      let seed = 42;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      for (let i = 0; i < 120; i++) {
+        const x = rand() * 240;
+        const y = rand() * 240;
+        const r = rand() < 0.14 ? 1.8 : (rand() < 0.45 ? 1.1 : 0.7);
+        cctx.fillStyle = rand() < 0.2 ? '#7ef9ff' : (rand() < 0.4 ? '#ffb3ec' : '#ffffff');
+        cctx.globalAlpha = 0.45 + rand() * 0.55;
+        cctx.beginPath();
+        cctx.arc(x, y, r, 0, Math.PI * 2);
+        cctx.fill();
+      }
+      cctx.globalAlpha = 1;
+      // Subtle constellation lines
+      cctx.strokeStyle = 'rgba(126, 249, 255, 0.28)';
+      cctx.lineWidth = 0.8;
+      cctx.beginPath();
+      cctx.moveTo(40, 50);
+      cctx.lineTo(82, 74);
+      cctx.lineTo(120, 48);
+      cctx.lineTo(175, 92);
+      cctx.stroke();
+      textures.cosmic = cosmic;
+
+      // 3. Spider-Verse Halftone Dots
+      const ht = createCanvas(48, 48);
+      const hctx = ht.getContext('2d');
+      hctx.fillStyle = '#0f172a';
+      hctx.fillRect(0, 0, 48, 48);
+      const drawDots = (ox, oy, color, r) => {
+        hctx.fillStyle = color;
+        for (let y = 6; y < 48; y += 12) {
+          for (let x = 6; x < 48; x += 12) {
+            const shift = ((y / 12) | 0) % 2 === 0 ? 0 : 6;
+            hctx.beginPath();
+            hctx.arc((x + shift + ox) % 48, (y + oy) % 48, r, 0, Math.PI * 2);
+            hctx.fill();
+          }
+        }
+      };
+      drawDots(1.5, 1.0, 'rgba(0, 240, 255, 0.75)', 3.0);
+      drawDots(-1.5, -0.8, 'rgba(255, 30, 120, 0.78)', 2.8);
+      drawDots(0, 0, 'rgba(255, 255, 255, 0.92)', 1.9);
+      textures.halftone = ht;
+
+      // 4. Portal / Dimension Grid
+      const portal = createCanvas(160, 160);
+      const rctx = portal.getContext('2d');
+      const bg = rctx.createLinearGradient(0, 0, 0, 160);
+      bg.addColorStop(0, '#09152b');
+      bg.addColorStop(0.55, '#1d4ed8');
+      bg.addColorStop(1, '#06b6d4');
+      rctx.fillStyle = bg;
+      rctx.fillRect(0, 0, 160, 160);
+      rctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      rctx.lineWidth = 1.5;
+      for (let i = 0; i <= 160; i += 20) {
+        rctx.beginPath();
+        rctx.moveTo(i, 0);
+        rctx.lineTo(i, 160);
+        rctx.stroke();
+        rctx.beginPath();
+        rctx.moveTo(0, i);
+        rctx.lineTo(160, i);
+        rctx.stroke();
+      }
+      rctx.fillStyle = 'rgba(250, 204, 21, 0.85)';
+      rctx.beginPath();
+      rctx.arc(80, 56, 20, 0, Math.PI * 2);
+      rctx.fill();
+      textures.portal = portal;
+    }
+
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      return {
+        bg: isLight ? '#f4f4f7' : '#11121a',
+        grid: isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.045)',
+        divider: cs.getPropertyValue('--border').trim() || (isLight ? '#d4d4d8' : '#2a2d3a'),
+        text: cs.getPropertyValue('--foreground').trim() || (isLight ? '#18181b' : '#f4f4f5'),
+        muted: cs.getPropertyValue('--muted-foreground').trim() || (isLight ? '#52525b' : '#a1a1aa'),
+        badgeBg: isLight ? 'rgba(255,255,255,0.85)' : 'rgba(17,18,26,0.78)',
+        rim: mode === 'cosmic' ? '#7ef9ff' : mode === 'halftone' ? '#ff2a85' : mode === 'portal' ? '#38bdf8' : '#f1c40f'
+      };
+    }
+
+    function updateButtons() {
+      for (const btn of modeBtns) {
+        const active = btn.dataset.mode === mode;
+        btn.style.background = active ? 'var(--primary)' : 'transparent';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--card-border)';
+      }
+    }
+
+    function traceShape(ctx, r, t) {
+      // Friendly stylized cape / ghost-like character silhouette
+      ctx.beginPath();
+      const sway = Math.sin(t * 2.4) * (r * 0.14);
+      ctx.moveTo(0, -r * 1.05);
+      ctx.bezierCurveTo(r * 0.72, -r * 1.05, r * 0.95, -r * 0.35, r * 0.9 + sway * 0.4, r * 0.65);
+      ctx.quadraticCurveTo(r * 0.45, r * 1.08 + sway * 0.25, sway * 0.2, r * 0.75);
+      ctx.quadraticCurveTo(-r * 0.45, r * 1.08 - sway * 0.25, -r * 0.9 + sway * 0.4, r * 0.65);
+      ctx.bezierCurveTo(-r * 0.95, -r * 0.35, -r * 0.72, -r * 1.05, 0, -r * 1.05);
+      ctx.closePath();
+    }
+
+    function drawPanel(x, y, w, h, isScreenSpace, label, theme) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+
+      // Subtle background grid so movement is easy to read
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = theme.grid;
+      ctx.lineWidth = 1;
+      for (let gx = x; gx < x + w; gx += 22) {
+        ctx.beginPath();
+        ctx.moveTo(gx, y);
+        ctx.lineTo(gx, y + h);
+        ctx.stroke();
+      }
+      for (let gy = y; gy < y + h; gy += 22) {
+        ctx.beginPath();
+        ctx.moveTo(x, gy);
+        ctx.lineTo(x + w, gy);
+        ctx.stroke();
+      }
+
+      // Animated transform (moves in figure-8 + rotates + breathes)
+      const cx = x + w * 0.5 + Math.sin(time * 1.05) * (w * 0.19) + dragOffset.x * (w * 0.22);
+      const cy = y + h * 0.54 + Math.sin(time * 2.1) * (h * 0.08) + dragOffset.y * (h * 0.22);
+      const angle = Math.sin(time * 0.9) * 0.42;
+      const scale = 1 + Math.sin(time * 1.7) * 0.09;
+      const baseR = Math.min(w, h) * 0.26;
+
+      // Soft shadow
+      ctx.save();
+      ctx.translate(cx, cy + baseR * 0.92);
+      ctx.scale(scale, 0.3);
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 0.85, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Clip to character silhouette
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.scale(scale, scale);
+      traceShape(ctx, baseR, time);
+      ctx.clip();
+
+      const tex = textures[mode];
+      const pattern = ctx.createPattern(tex, 'repeat');
+
+      if (isScreenSpace) {
+        // Undo object transform so the texture stays locked to screen space!
+        ctx.save();
+        ctx.scale(1 / scale, 1 / scale);
+        ctx.rotate(-angle);
+        ctx.translate(-cx, -cy);
+
+        // Optional gentle parallax pan ONLY for cosmic/portal modes
+        let panX = 0, panY = 0;
+        if (mode === 'cosmic') {
+          panX = (time * 12) % tex.width;
+          panY = (time * 6) % tex.height;
+        } else if (mode === 'portal') {
+          panX = (time * 16) % tex.width;
+          panY = 0;
+        }
+        ctx.translate(x + panX, y + panY);
+        ctx.fillStyle = pattern;
+        ctx.fillRect(-tex.width, -tex.height, w + tex.width * 2, h + tex.height * 2);
+
+        // Extra second parallax star layer for cosmic mode
+        if (mode === 'cosmic') {
+          ctx.translate(-panX * 0.45, panY * 0.65);
+          ctx.globalAlpha = 0.45;
+          ctx.fillStyle = pattern;
+          ctx.fillRect(-tex.width, -tex.height, w + tex.width * 2, h + tex.height * 2);
+          ctx.globalAlpha = 1;
+        }
+        ctx.restore();
+      } else {
+        // Classic UV: texture moves, rotates and scales with the object
+        ctx.fillStyle = pattern;
+        ctx.translate(-baseR, -baseR);
+        ctx.fillRect(-baseR * 1.5, -baseR * 1.5, baseR * 5, baseR * 5);
+      }
+
+      // Inner subtle shading (Fresnel-like rim for cosmic/portal)
+      const grad = ctx.createRadialGradient(-baseR * 0.25, -baseR * 0.3, baseR * 0.1, 0, 0, baseR * 1.15);
+      grad.addColorStop(0, 'rgba(255,255,255,0.12)');
+      grad.addColorStop(0.7, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, mode === 'cosmic' || mode === 'portal' ? 'rgba(126,249,255,0.32)' : 'rgba(0,0,0,0.22)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(-baseR * 2, -baseR * 2, baseR * 4, baseR * 4);
+
+      ctx.restore();
+
+      // Silhouette outline / Fresnel glow
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.scale(scale, scale);
+      traceShape(ctx, baseR, time);
+      if (mode === 'cosmic' || mode === 'portal') {
+        ctx.shadowColor = theme.rim;
+        ctx.shadowBlur = 12;
+      }
+      ctx.lineWidth = isScreenSpace ? 2.5 : 2;
+      ctx.strokeStyle = isScreenSpace ? theme.rim : theme.muted;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Simple eyes so the rotation is unmistakably clear
+      ctx.fillStyle = mode === 'plaid' ? '#1e1b2e' : '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-baseR * 0.26, -baseR * 0.22, baseR * 0.085, 0, Math.PI * 2);
+      ctx.arc(baseR * 0.26, -baseR * 0.22, baseR * 0.085, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Top-left label badge
+      ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+      const tw = ctx.measureText(label).width;
+      ctx.fillStyle = theme.badgeBg;
+      ctx.beginPath();
+      ctx.roundRect(x + 10, y + 10, tw + 16, 24, 6);
+      ctx.fill();
+      ctx.fillStyle = theme.text;
+      ctx.fillText(label, x + 18, y + 26);
+
+      ctx.restore();
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      if (w < 10 || h < 10) return;
+
+      const theme = getThemeColors();
+      const half = w / 2;
+
+      drawPanel(0, 0, half, h, false, 'UV classiques', theme);
+      drawPanel(half, 0, half, h, true, 'Screen-Space UV', theme);
+
+      // Center divider
+      ctx.strokeStyle = theme.divider;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(half, 0);
+      ctx.lineTo(half, h);
+      ctx.stroke();
+    }
+
+    function loop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (playing && !dragging) {
+        time += dt;
+      }
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // Events
+    for (const btn of modeBtns) {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.mode;
+        updateButtons();
+        draw();
+      });
+    }
+
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? 'Pause' : 'Lecture';
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      pointerStart = { x: e.clientX, y: e.clientY };
+      dragStart = { ...dragOffset };
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const rect = canvas.getBoundingClientRect();
+      dragOffset.x = Math.max(-1, Math.min(1, dragStart.x + (e.clientX - pointerStart.x) / (rect.width * 0.25)));
+      dragOffset.y = Math.max(-1, Math.min(1, dragStart.y + (e.clientY - pointerStart.y) / (rect.height * 0.35)));
+    });
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('pointercancel', () => { dragging = false; });
+
+    window.addEventListener('resize', () => { resize(); draw(); });
+    window.addEventListener('themechange', draw);
+
+    buildTextures();
+    updateButtons();
+    resize();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Sauvegardes / fichiers originaux du jeu (ne pas commiter)
+backup*/
+*.bak
+sd.raw
+
+# Sorties temporaires de build
+work/
+out/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
