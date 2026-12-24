@@ -1,11 +1,12 @@
 <#
 .SYNOPSIS
-    Construit FitMewtwo05.pac et FitMewtwoMotionEtc.pac (version v8 Dark Star / Chowder)
+    Construit FitMewtwo05.pac (v9 : ABC1/ST unifie, 0 lumiere, 0 brouillard, 0 contour repos)
+    et FitMewtwoMotionEtc.pac (v10 : 0 saut entre animations + boucle Hover lineaire invisible)
     a partir des sauvegardes originales non modifiees via BrawlLib.dll (PowerShell 32 bits).
 
 .EXAMPLE
     C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass `
-        -File .\scripts\build_darkstar_v8.ps1 `
+        -File .\scripts\build_darkstar_v10.ps1 `
         -BackupDir "C:\chemin\vers\backup_05" `
         -OutDir ".\out"
 #>
@@ -56,7 +57,7 @@ function Replace-Tex0-Format($texNode, $pngPath, $pixelFormat) {
     }
 }
 
-Write-Output '=== 1. Construction de FitMewtwo05.pac (3 refs TM0..TM2 uniquement, 0 lumiere, 0 brouillard) ==='
+Write-Output '=== 1. Construction de FitMewtwo05.pac (v9 : ABC1/ST, 3 refs TM0..TM2, unlit) ==='
 $s5 = [BrawlLib.SSBB.ResourceNodes.NodeFactory]::FromFile($null, $bk05)
 $s5.Populate()
 
@@ -91,16 +92,16 @@ foreach ($pair in @(
     $mat.C1AlphaDiffuseFunction = $mat.C2AlphaDiffuseFunction
     $mat.Populate()
 
-    # Ref 0 (TexMap0) : vide cosmique + etoiles (AB11 + ST ignore Z => moins de stries sur la queue)
+    # Ref 0 (TexMap0) : vide cosmique + etoiles (ABC1/ST conserve X,Y,Z => zero trait laser sur le profil de la tete !)
     $ref0 = $mat.Children[0]
     $ref0.Texture = 'Mewtwo_Body'
-    $ref0.Scale = New-Object BrawlLib.Internal.Vector2(0.26, 0.26)
+    $ref0.Scale = New-Object BrawlLib.Internal.Vector2(0.28, 0.28)
     $ref0.HasTextureMatrix = $true
     $ref0.IdentityMatrix = $false
     $ref0.MapMode = [BrawlLib.SSBB.ResourceNodes.MappingMethod]::EnvCamera
     $ref0.Projection = [BrawlLib.Wii.Graphics.TexProjection]::ST
     $ref0.Coordinates = [BrawlLib.Wii.Graphics.TexSourceRow]::Geometry
-    $ref0.InputForm = [BrawlLib.Wii.Graphics.TexInputForm]::AB11
+    $ref0.InputForm = [BrawlLib.Wii.Graphics.TexInputForm]::ABC1
     $ref0.Normalize = $false
     $ref0.UWrapMode = [BrawlLib.SSBB.ResourceNodes.MatWrapMode]::Repeat
     $ref0.VWrapMode = [BrawlLib.SSBB.ResourceNodes.MatWrapMode]::Repeat
@@ -118,7 +119,7 @@ foreach ($pair in @(
     $ref2.MapMode = [BrawlLib.SSBB.ResourceNodes.MappingMethod]::EnvCamera
     $ref2.Projection = [BrawlLib.Wii.Graphics.TexProjection]::ST
     $ref2.Coordinates = [BrawlLib.Wii.Graphics.TexSourceRow]::Geometry
-    $ref2.InputForm = [BrawlLib.Wii.Graphics.TexInputForm]::AB11
+    $ref2.InputForm = [BrawlLib.Wii.Graphics.TexInputForm]::ABC1
     $ref2.Normalize = $false
     $ref2.UWrapMode = [BrawlLib.SSBB.ResourceNodes.MatWrapMode]::Repeat
     $ref2.VWrapMode = [BrawlLib.SSBB.ResourceNodes.MatWrapMode]::Repeat
@@ -211,7 +212,7 @@ $s5.Export($outS5)
 $s5.Dispose()
 Write-Output "  Exporte FitMewtwo05.pac ($((Get-Item $outS5).Length) o)"
 
-Write-Output '=== 2. Construction de FitMewtwoMotionEtc.pac (SRT0 boucles entieres + CLR0 Hover) ==='
+Write-Output '=== 2. Construction de FitMewtwoMotionEtc.pac (v10 : 0 saut + boucle Hover lineaire invisible) ==='
 $etc = [BrawlLib.SSBB.ResourceNodes.NodeFactory]::FromFile($null, $bkEtc)
 $etc.Populate()
 $ad     = $etc.Children[1].Children[0]; $ad.Populate()
@@ -220,67 +221,47 @@ $srtGrp = $ad.FindChild('AnmTexSrt(NW4R)', $false); $srtGrp.Populate()
 $clrGrp = $ad.FindChild('AnmClr(NW4R)', $false); $clrGrp.Populate()
 
 $dsMats    = @('Body_DS', 'Head_DS')
-$voidScale = New-Object BrawlLib.Internal.Vector2(0.26, 0.26)
+$voidScale = New-Object BrawlLib.Internal.Vector2(0.28, 0.28)
 $waveScale = New-Object BrawlLib.Internal.Vector2(0.38, 0.38)
 $zeroVec   = New-Object BrawlLib.Internal.Vector2(0.0, 0.0)
 
-function Add-V8Track($srt, $animName, $frameCount) {
-    $srt.Populate()
-    $fc = [int]$frameCount
-    if ($fc -lt 2) { return }
-    $last = $fc - 1
-    $mid  = [int]($last / 2)
-    foreach ($matName in $dsMats) {
-        $matNode = $srt.FindChild($matName, $false)
-        if ($matNode) { $matNode.Remove() }
-        $matNode = New-Object BrawlLib.SSBB.ResourceNodes.SRT0EntryNode
-        $matNode.Name = $matName
-        $srt.AddChild($matNode)
+# Aucun scroll par-animation sur Texture0 => ZERO saut entre Wait1/Wait2/Squat/Run/Jump/Hover/Attack.
+# Seule Fuwafuwa (Hover) anime Texture2 (AuraWave) avec un pas constant exact -(N-1)/N (0 frame dupliquee).
+$fuwaChr    = $chrGrp.FindChild('Fuwafuwa', $false)
+$fuwaFrames = if ($fuwaChr) { [int]$fuwaChr.FrameCount } else { 61 }
+$last       = $fuwaFrames - 1
 
-        $tex0 = New-Object BrawlLib.SSBB.ResourceNodes.SRT0TextureNode(0, $false)
-        $matNode.AddChild($tex0)
-        $tex0.SetKeyframeOnlyScale(0, $voidScale)
-        $tex0.SetKeyframeOnlyScale($last, $voidScale)
+$existingFuwa = $srtGrp.FindChild('Fuwafuwa', $false)
+if ($existingFuwa) { $existingFuwa.Remove() }
+$srt = New-Object BrawlLib.SSBB.ResourceNodes.SRT0Node
+$srt.Name = 'Fuwafuwa'
+$srt.FrameCount = $fuwaFrames
+$srt.Loop = $true
+$srtGrp.AddChild($srt)
 
-        if ($animName -eq 'Guard' -or $fc -ge 260) {
-            $tex0.SetKeyframeOnlyTrans(0, $zeroVec)
-            $tex0.SetKeyframeOnlyTrans($last, (New-Object BrawlLib.Internal.Vector2(2.0, -1.0)))
-        } elseif ($fc -ge 90) {
-            $tex0.SetKeyframeOnlyTrans(0, $zeroVec)
-            $tex0.SetKeyframeOnlyTrans($last, (New-Object BrawlLib.Internal.Vector2(1.0, -1.0)))
-        } elseif ($animName -eq 'Fuwafuwa') {
-            $tex0.SetKeyframeOnlyTrans(0, $zeroVec)
-            $tex0.SetKeyframeOnlyTrans($last, (New-Object BrawlLib.Internal.Vector2(1.0, 0.0)))
-            $tex2 = New-Object BrawlLib.SSBB.ResourceNodes.SRT0TextureNode(2, $false)
-            $matNode.AddChild($tex2)
-            $tex2.SetKeyframeOnlyScale(0, $waveScale)
-            $tex2.SetKeyframeOnlyScale($last, $waveScale)
-            $tex2.SetKeyframeOnlyTrans(0, $zeroVec)
-            $tex2.SetKeyframeOnlyTrans($last, (New-Object BrawlLib.Internal.Vector2(0.0, -1.0)))
-        } else {
-            $amp0 = [single]([Math]::Min(0.10, $fc * 0.0022))
-            $tex0.SetKeyframeOnlyTrans(0, $zeroVec)
-            $tex0.SetKeyframeOnlyTrans($mid, (New-Object BrawlLib.Internal.Vector2($amp0, [single](-$amp0 * 0.55))))
-            $tex0.SetKeyframeOnlyTrans($last, $zeroVec)
-        }
-    }
-}
+$endY   = [single](-1.0 * $last / $fuwaFrames)
+$linTan = [single](-1.0 / $fuwaFrames)
 
-$existingNames = New-Object 'System.Collections.Generic.HashSet[string]'
-foreach ($srt in @($srtGrp.Children)) {
-    [void]$existingNames.Add($srt.Name)
-    Add-V8Track $srt $srt.Name $srt.FrameCount
-}
-foreach ($chr in @($chrGrp.Children)) {
-    if ($existingNames.Contains($chr.Name)) { continue }
-    if ($chr.Name -match '^(Wait|Walk|Dash|Run|Jump|Fall|Squat|Guard|Escape|Fuwafuwa|Landing|Turn|Special|Attack)') {
-        $srt = New-Object BrawlLib.SSBB.ResourceNodes.SRT0Node
-        $srt.Name = $chr.Name
-        $srt.FrameCount = $chr.FrameCount
-        $srt.Loop = if ($chr.Name -match '^(Fuwafuwa|Wait1|Wait2|Wait3|SquatWait|Guard)$') { $true } else { $chr.Loop }
-        $srtGrp.AddChild($srt)
-        Add-V8Track $srt $chr.Name $chr.FrameCount
-    }
+foreach ($matName in $dsMats) {
+    $matNode = New-Object BrawlLib.SSBB.ResourceNodes.SRT0EntryNode
+    $matNode.Name = $matName
+    $srt.AddChild($matNode)
+
+    $tex0 = New-Object BrawlLib.SSBB.ResourceNodes.SRT0TextureNode(0, $false)
+    $matNode.AddChild($tex0)
+    $tex0.SetKeyframeOnlyScale(0, $voidScale)
+    $tex0.SetKeyframeOnlyTrans(0, $zeroVec)
+
+    $tex2 = New-Object BrawlLib.SSBB.ResourceNodes.SRT0TextureNode(2, $false)
+    $matNode.AddChild($tex2)
+    $tex2.SetKeyframeOnlyScale(0, $waveScale)
+    $tex2.SetKeyframeOnlyTrans(0, $zeroVec)
+    $tex2.SetKeyframeOnlyTrans($last, (New-Object BrawlLib.Internal.Vector2(0.0, $endY)))
+    $kfY = $tex2.Keyframes[4]
+    $kfY.SetFrameValue(0, 0.0)
+    $kfY.SetFrameValue($last, $endY)
+    $k0 = $kfY.GetKeyframe(0);     $k0._tangent = $linTan
+    $k1 = $kfY.GetKeyframe($last); $k1._tangent = $linTan
 }
 
 function Add-Clr0Anim($animName, $frames, $loop, $pixelList) {
@@ -297,45 +278,42 @@ function Add-Clr0Anim($animName, $frames, $loop, $pixelList) {
         $clr.AddChild($mat)
         $entry = $mat.CreateEntry()
         $entry.Target = [BrawlLib.SSBB.Types.Animations.EntryTarget]::ColorRegister1
-        # Meme ColorMask que le CLR0 officiel 'Dark' : preserve Alpha (255), anime RGB (0,0,0)
         $entry.ColorMask = New-Object BrawlLib.Imaging.ARGBPixel(255, 0, 0, 0)
-        if ($pixelList.Count -eq 1) {
-            $entry.MakeSolid($pixelList[0])
-        } else {
+        if ($pixelList.Count -eq 1) { $entry.MakeSolid($pixelList[0]) }
+        else {
             $entry.MakeList()
             for ($f = 0; $f -lt $frames; $f++) { $entry.SetColor($f, 0, $pixelList[$f]) }
         }
     }
 }
 
-$fuwaChr = $chrGrp.FindChild('Fuwafuwa', $false)
-$fuwaFrames = if ($fuwaChr) { [int]$fuwaChr.FrameCount } else { 61 }
 $hoverColors = New-Object 'System.Collections.Generic.List[BrawlLib.Imaging.ARGBPixel]'
 for ($f = 0; $f -lt $fuwaFrames; $f++) {
-    $wave = [Math]::Sin(2.0 * [Math]::PI * $f / [Math]::Max(1, $fuwaFrames)) * 0.5 + 0.5
+    # Periodique sur N frames exactement (f=0..N-1) => 0 saut au bouclage
+    $wave = [Math]::Sin(2.0 * [Math]::PI * $f / $fuwaFrames) * 0.5 + 0.5
     $hoverColors.Add((New-Object BrawlLib.Imaging.ARGBPixel(0, 255, [int](205 + 50 * $wave), [int](232 + 23 * $wave))))
 }
 Add-Clr0Anim 'Fuwafuwa' $fuwaFrames $true $hoverColors
 
-$endChr = $chrGrp.FindChild('FuwafuwaEnd', $false)
+$endChr    = $chrGrp.FindChild('FuwafuwaEnd', $false)
 $endFrames = if ($endChr) { [int]$endChr.FrameCount } else { 14 }
 $endColors = New-Object 'System.Collections.Generic.List[BrawlLib.Imaging.ARGBPixel]'
 for ($f = 0; $f -lt $endFrames; $f++) {
     $t = if ($endFrames -gt 1) { [double]$f / ($endFrames - 1) } else { 1.0 }
-    $endColors.Add((New-Object BrawlLib.Imaging.ARGBPixel(0, [int](255*(1-$t)), [int](215*(1-$t)), [int](240*(1-$t)))))
+    $k = (1.0 - $t) * (1.0 - $t)
+    $endColors.Add((New-Object BrawlLib.Imaging.ARGBPixel(0, [int](255*$k), [int](215*$k), [int](240*$k))))
 }
 Add-Clr0Anim 'FuwafuwaEnd' $endFrames $false $endColors
 
 $zeroColor = New-Object 'System.Collections.Generic.List[BrawlLib.Imaging.ARGBPixel]'
 $zeroColor.Add((New-Object BrawlLib.Imaging.ARGBPixel(0, 0, 0, 0)))
-$resetNames = @(
+foreach ($rn in @(
     'Wait1','Wait2','Wait3','WalkSlow','WalkMiddle','WalkFast','Run','Dash','Turn',
     'Fall','FallF','FallB','FallAerial','FallAerialF','FallAerialB',
     'JumpF','JumpB','JumpAerialF','JumpAerialB',
     'Squat','SquatWait','LandingHeavy','LandingLight','LandingAirN','LandingAirF','LandingAirB','LandingAirHi','LandingAirLw',
     'GuardOn','EscapeAir','EscapeF','EscapeB','EscapeN','SpecialNStart'
-)
-foreach ($rn in $resetNames) {
+)) {
     $c = $chrGrp.FindChild($rn, $false)
     if ($c) { Add-Clr0Anim $rn ([int]$c.FrameCount) $c.Loop $zeroColor }
 }
@@ -355,5 +333,6 @@ $v5.Dispose()
 $ve = [BrawlLib.SSBB.ResourceNodes.NodeFactory]::FromFile($null, $outEtc); $ve.Populate()
 $vs = $ve.Children[1].Children[0].FindChild('AnmTexSrt(NW4R)', $false); $vs.Populate()
 $vc = $ve.Children[1].Children[0].FindChild('AnmClr(NW4R)', $false); $vc.Populate()
-Write-Output "  Round-trip OK : polygon0=25408 TM3=False | SRT0=$($vs.Children.Count) | CLR0=$($vc.Children.Count)"
+$t2 = $vs.FindChild('Fuwafuwa/Body_DS', $false).Children[1]
+Write-Output ("  Round-trip OK : polygon0=25408 TM3=False | SRT0={0} CLR0={1} | Fuwafuwa Tex2 TY(60)={2:F4}" -f $vs.Children.Count, $vc.Children.Count, $t2.GetFrameValue(4, 60))
 $ve.Dispose()

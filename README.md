@@ -5,7 +5,7 @@ Skin custom pour **Mewtwo (slot 5 uniquement — `FitMewtwo05.pac`)** reproduisa
 - **Vide cosmique abyssal + étoiles nettes (`RGBA8`)**, sans lumière, sans ombre et sans brouillard du stage (*100 % unlit*).
 - **Zéro contour interne au repos** : les membres qui se superposent (bras/torse, doigts/ventre, cuisse/queue) fusionnent en une seule découpe plate.
 - **Aura plasma rose néon montante** uniquement pendant le **Hover (`Fuwafuwa`)**, avec crêtes blanc-rosé animées en boucle continue de bas en haut.
-- **Défilement cosmique continu (`SRT0`)** sur multiples entiers exacts de tuiles (aucun flash ni saut de couleur au bouclage).
+- **Transitions sans saut + boucle Hover invisible (`v10`)** : aucun reset brutal entre `Wait`, `Squat`, `Run`, `Jump`, `Attack` et `Hover`, et boucle plasma `SRT0` linéaire exacte (`-(N-1)/N`) sur `Fuwafuwa`.
 - **Portraits assortis** : écran de sélection ([MenSelchrFaceB270.brres](dist/project+/pf/menu/common/char_bust_tex/MenSelchrFaceB270.brres), `MenSelchrFaceB.276` avec yeux blancs) et HUD en match ([InfFace1356.brres](dist/project+/pf/info/portrite/InfFace1356.brres)).
 - **Isolation complète** : `FitMewtwo00.pac`..`04.pac` et `FitMewtwo.pac` (PSA/effets partagés) restent **100 % intacts**.
 
@@ -22,8 +22,8 @@ Skin custom pour **Mewtwo (slot 5 uniquement — `FitMewtwo05.pac`)** reproduisa
 ```text
 dist/project+/pf/                 # Fichiers prets a copier dans la carte SD / sd.raw (slot 5)
 ├── fighter/mewtwo/
-│   ├── FitMewtwo05.pac           # Modele + textures + shader TEV modifie (v8)
-│   └── FitMewtwoMotionEtc.pac    # Animations SRT0 (defilement) + CLR0 (Hover rose) isolees
+│   ├── FitMewtwo05.pac           # Modele + textures + shader TEV modifie (v9, ABC1/ST)
+│   └── FitMewtwoMotionEtc.pac    # SRT0 (Hover invisible) + CLR0 (aura rose) isoles (v10)
 ├── info/portrite/
 │   └── InfFace1356.brres         # Portrait HUD en match (slot 5)
 └── menu/common/char_bust_tex/
@@ -36,7 +36,7 @@ assets/
 scripts/
 ├── make_void_v8.py               # Generateur procedural sans couture (vide + etoiles)
 ├── make_aura_wave_v7.py          # Generateur procedural de la vague plasma rose
-├── build_darkstar_v8.ps1         # Patch complet BrawlLib.dll (32 bits) -> .pac
+├── build_darkstar_v10.ps1        # Patch complet BrawlLib.dll (32 bits) -> .pac (v9/v10)
 └── install_to_sdraw.ps1          # Installation sure dans sd.raw (ImDisk + WriteThrough + 7z)
 
 docs/
@@ -81,9 +81,9 @@ On réutilise uniquement les **3 slots `TexMtx` natifs** de `polygon0..5` (pas d
 
 | Slot / Texture | Format | Rôle | Mapping |
 | :--- | :--- | :--- | :--- |
-| `Ref0` / `Mewtwo_Body` | `RGBA8` `256×256` | Vide noir + brume indigo douce + étoiles nettes | `EnvCamera / Geometry / ST / AB11` (`Scale 0,26`) |
+| `Ref0` / `Mewtwo_Body` | `RGBA8` `256×256` | Vide noir + brume indigo douce + étoiles nettes | `EnvCamera / Geometry / ST / ABC1` (`Scale 0,28`) |
 | `Ref1` / `Edge` | `CMPR` `128×128` | Masque de silhouette Fresnel (fin) | `EnvCamera / Normals / STQ / ABC1` (natif) |
-| `Ref2` / `Mewtwo_Head` | `RGB565` `128×128` | Vague plasma magenta → blanc-rosé (Hover) | `EnvCamera / Geometry / ST / AB11` (`Scale 0,38`) |
+| `Ref2` / `Mewtwo_Head` | `RGB565` `128×128` | Vague plasma magenta → blanc-rosé (Hover) | `EnvCamera / Geometry / ST / ABC1` (`Scale 0,38`) |
 
 L’astuce consiste à calculer **d’abord** l’aura de Hover, **puis** à additionner l’espace par-dessus :
 1. **`Stage0` (`TexMap1` = `Edge`)** : `OutputColor = Edge × Color1`
@@ -93,17 +93,16 @@ L’astuce consiste à calculer **d’abord** l’aura de Hover, **puis** à add
 3. **`Stage2` (`TexMap0` = `Space+Stars`)** : `OutputColor = clamp(OutputColor + Space)`
 4. **`Stage3`** : désactivé (`TexMap7`, passe-plat). `Stage4` est laissé intact pour les flashs de dégâts.
 
-> **Pourquoi `AB11 / ST` ?** Sur `polygon3` (la queue de Mewtwo), l’axe `Z` mesure `21,3` unités contre `8,7` pour le torse. En `ABC1 / STQ`, `EnvCamera` multiplie aussi `Z` et comprime 6 bandes autour de la queue. `AB11` force `Z = 1` et réduit fortement ces stries.
+> **Pourquoi `ABC1 / ST` (et pas `AB11`) ?** Sur un personnage de profil dans Smash, `Z` est l’axe **horizontal** du crâne (du nez à l’arrière de la tête). En `AB11`, `Z` est jeté et les étoiles s’étirent en traits laser horizontaux sur la tête ! `ABC1 / ST` garde `(X, Y, Z)` pour projeter des étoiles rondes identiques sur la tête, le corps, les membres et la queue (tout en évitant la division perspective `Q`), et la texture `dark_star_void_v8_256.png` isotrope supprime les anciennes rayures directionnelles sur la queue.
 
-### 4. Animations `SRT0` (défilement continu) et `CLR0` (aura Hover)
-- **`SRT0` (186 entrées)** :
-  - **Sur les animations longues (`Wait1/2/3`, `SquatWait`, `Guard`)** : translations en **multiples entiers exacts de tuiles** (`(0,0) → (1,-1)` ou `(2,-1)`), ce qui garantit un bouclage invisible sans saut.
-  - **Sur `Fuwafuwa` (Hover, 61 frames en boucle)** : `Texture0` dérive `(0,0) → (1,0)` pendant que `Texture2` (`AuraWave`) monte **`(0,0) → (0,-1)`** (vague continue du bas vers le haut).
-  - **Sur les animations courtes** : léger aller-retour qui revient exactement à `(0,0)`.
-- **`CLR0` (37 entrées)** :
+### 4. Animations `SRT0` (0-pop + boucle Hover invisible) et `CLR0` (aura Hover)
+- **`SRT0` (`102` entrées — `v10`)** :
+  - **Pourquoi ne plus scroller `Texture0` par animation ?** Dans Brawl, chaque changement d’animation (`Wait1 → Wait2`, `Wait1 → Squat`, `SquatWait → Wait1`) réinitialise le `SRT0` à la frame `0`, ce qui provoquait des sauts brutaux. En laissant `Texture0` ancré à `(0, 0)`, les transitions deviennent **100 % invisibles** tout en gardant le glissement *Chowder* naturel dès que Mewtwo bouge, respire, s’accroupit ou saute.
+  - **Sur `Fuwafuwa` (Hover, `61` frames en boucle)** : `Texture2` (`AuraWave`) va exactement de `0` à **`-60/61` (`-0,9836`)** avec tangente linéaire constante **`-1/61` (`-0,0164`)** → zéro frame dupliquée, boucle mathématiquement invisible.
+- **`CLR0` (`37` entrées)** :
   - `ColorMask = A:255, R:0, G:0, B:0` (même masque que le `CLR0` officiel `Dark` : préserve l’Alpha et anime uniquement RGB).
-  - `Fuwafuwa` pulse `Color1` entre `(255, 205, 232)` et `(255, 255, 255)` pour faire respirer le plasma.
-  - `FuwafuwaEnd` redescend vers `(0, 0, 0)` + **34 animations de reset** garantissent le retour immédiat à un contour nul dès la fin du Hover.
+  - `Fuwafuwa` pulse `Color1` de façon périodique sur `61` frames entre `(255, 205, 232)` et `(255, 255, 255)`.
+  - `FuwafuwaEnd` redescend doucement (fade ease-out) vers `(0, 0, 0)` + **34 animations de reset** garantissent le retour immédiat à un contour nul dès la fin du Hover.
 
 ---
 
@@ -118,7 +117,7 @@ python .\scripts\make_aura_wave_v7.py
 
 # 2. Compiler les .pac (imperativement en PowerShell 32 bits / SysWOW64)
 C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass `
-  -File .\scripts\build_darkstar_v8.ps1 `
+  -File .\scripts\build_darkstar_v10.ps1 `
   -BackupDir "C:\chemin\vers\backup_05" `
   -OutDir ".\out"
 ```
