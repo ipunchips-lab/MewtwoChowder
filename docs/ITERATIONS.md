@@ -1,27 +1,28 @@
-# Journal technique des itérations (v1 → v10)
+# Journal technique des itérations (`v1` → `v66`)
 
-Ce document résume ce qui a été testé en jeu dans Dolphin / Project+FR, les bugs rencontrés et les solutions retenues.
+Résumé des étapes clés testées dans Dolphin / Project+FR, bugs rencontrés et solutions retenues.
 
-| Version | Changement principal | Résultat observé / leçon apprise |
+| Version | Changement principal | Résultat / leçon apprise |
 | :--- | :--- | :--- |
-| **v1–v2** | Prototype *Chowder / Cosmic* sur `FitMewtwo00`, puis migration vers slot 5 (`FitMewtwo05`) + CSP (`MenSelchrFaceB270.brres`, entrée `276`). | `Fuwafuwa` (`PAT0`) réappliquait la texture grise originale sur la tête ; `Coordinates = Normals` donnait un rendu métallique/chrome rejeté → retour à `Geometry`. |
-| **v3** | Renommage `Body_DS` / `Head_DS` (+ `_ExtMtl`), `SRT0` continu (`186` pistes), `CLR0` rose néon sur `Fuwafuwa`, HUD `InfFace1356.brres`. | Aura rose Hover superbe, mais **une seule texture `CMPR` à `Scale=0,24`** paraissait trop légère et **les offsets `SRT0` fractionnaires** (`1,89 ; 1,15`) faisaient sauter la couleur au bouclage. |
-| **v4** | Inspiration *RealTimeVFX / Garrexus* : 2 couches (`Nébuleuse + Étoiles`) en `Add` (`RGB565`), bruit fBM périodique équilibré dans les 4 quadrants, multiples entiers `SRT0`, `34` resets `CLR0`. | **Boucles ultra-fluides** et étoiles nettes, mais palette encore trop rose/violette (`mean = 59,5`) et modèle toujours éclairé par les spots du stage. |
-| **v5** | Vide abyssal (`mean = 17,0`, `RGBA8` pour éviter le banding 5-bit dans les noirs), `LightSetIndex = -1`, `FogIndex = -1`, `C1ColorEnabled = false`, `Stage3` neutralisé, rim affiné. | Vrai effet **vide cosmique unlit** très convaincant. Le contour repos `(62, 74, 108)` traçait encore des lignes 3D entre bras/torse/queue. |
-| **v6** | `Color1 = (0, 0, 0)` hors Hover (zéro contour interne), échelle `0,28 / 0,45`. | Les membres superposés fusionnent beaucoup mieux. En zoomant, la **queue (`polygon3`, `21,3` unités en `Z`)** gardait **6 bandes bleu/noir** dues à `EnvCamera + ABC1` et aux volutes bleues directionnelles. |
-| **v7** | Ajout d’une **4ᵉ couche (`Ref3` / `Edge2`)** pour la vague plasma montante + registre temporaire `Color0`. | **Mewtwo tout noir en jeu** : ajouter un 4ᵉ `Ref` avec `HasTextureMatrix = true` force `BrawlLib` à activer `TM3Enabled = true` (`polygon0` passe de `25 408` à `27 456` o), ce qui ne passe pas proprement sur ce modèle. |
-| **v8** | Retour à **3 refs natives (`TM0..TM2`, `polygon0 = 25 408` o)** + pipeline **100 % `OutputColor`** (`Stage0` Edge×Color1 → `Stage1` ×AuraWave → `Stage2` +Vide/Étoiles) + `AB11 / ST` + texture `dark_star_void_v8_256.png` sans bandes directionnelles. | **Rayures de la queue disparues et vague Hover plasma fonctionnelle**, mais `AB11` jetait l’axe `Z` (horizontal du crâne de profil) → traits laser horizontaux sur la tête et le genou. |
-| **v9** | Passage en **`ABC1 / ST`** + échelle unifiée `0,28` + parité stricte `Body_DS == Head_DS` (en gardant la texture v8 isotrope). | **Rendu unifié validé en vidéo** : étoiles rondes identiques sur tête, corps, membres et queue, zéro rayure. Seuls les changements d’animation (`Wait1 → Wait2` à `3,7 s`, `Wait1 → Squat` à `11,6 s`) provoquaient un saut `SRT0`. |
-| **v10 (finale)** | Suppression du scroll `Texture0` par animation (0 reset entre animations, glissement *Chowder* naturel via `ABC1/ST`) + boucle `Fuwafuwa` `Texture2` exacte **`0 → -60/61`** à tangente linéaire `-1/61` (`SRT0 = 102`, `3 525 216` o) + fade-out ease-out sur `FuwafuwaEnd`. | Transitions propres sans téléportation d’étoiles, boucle Hover mathématiquement sans couture, 100 % compatible Netplay. |
+| **v1–v10** | Prototype *Chowder*, isolation `Body_DS`/`Head_DS` (+ `*_ExtMtl`), `ABC1/ST` unifié, `SRT0` boucle invisible (`-(N-1)/N`). | Élimine le bug `PAT0` en hover et le crash `v7` (4e `Ref`/`TM3` interdit). Base propre `v25_pure` (`10/14/7`). |
+| **v25–v30** | Patch Display List `TM0/TM1/TM2 = PosMtx` + **contour externe `BrdZOff` style Mr. Game & Watch** (`prio=1..3`, `DT=1 DU=0`). | Fin des rayures d'os et **zéro ligne interne** sur les membres superposés ; 3 shells fins façon *Event Horizon*. |
+| **v32–v33** | Scintillement indépendant d'étoiles (`Swap1/2/3`, `star_twinkle_v33_128.png`, `1 Hz`, `pow 3.2`, déphasage `120°`). | Sweet spot visuel : étoiles saphir, or champagne et argent-violet. Bonus naturel sur la charge de Ball'Ombre. |
+| **v35** | Portraits CSS (`.276` détaché des buffers partagés `.271..276`) & HUD `48×56` `CI8`. | `19/20` autres CSP vérifiés identiques par SHA-256 PNG décodé (halo orange remplacé en `v65`). |
+| **v40–v41** | `Shader 7` 3-stage réactif à la lumière (`LS=20`, `Color1=255`, `Color2=165`). | Contraste d'ombre profond + éclat blanc `1,65×` sous la lumière du stage. |
+| **v42–v47** | Essais `SRT0` warp/stretch/explosions (`v46` `3,95 Mo` → crash *beep-of-death*). | Limite RAM `FitMewtwoMotionEtc.pac` ≈ `3,62 Mo` ; effets `SRT0` abandonnés au profit d'un rendu sobre `v47`. |
+| **v48–v51** | Bulbe de queue via `Ref1` (`Edge`) + `VertexColor` (`Stage5` lerp + `Stage6` add). | **`TailJ5`/`TailJ6` mono-os stockés en coordonnées locales** → capuchon noir sur le bout jusqu'au calcul en coordonnées monde (`v51`, `338` coins non nuls, `96/96 TailJ6 = 100`). |
+| **v52–v57** | Palette mauve → cramoisi sombre translucide (`alpha=104/255` ≈ `41 %`), oreilles (`343` coins), pieds/mains sombres (`0`). | Rendu cohérent, étoiles visibles à travers la brume cramoisie des oreilles et de la queue. |
+| **v58–v60** | Essai aura Fresnel 3D (`Aura_DS`, `EnvCamera + Normals`) + ciel FoD (`fod_cosmos_v60_256.png`). | `Cull_Outside` cachait `Aura_DS` (`v58`) ; une fois corrigé en `Cull_Inside` (`v59/v60`), le Fresnel soulignait les plis 3D internes (torse/mâchoire/épaules) au lieu du seul contour externe. |
+| **v61–v63** | Retrait d'`Aura_DS`, retour à `BrdZOff` externe uniquement + **mélange nébuleuse `v9` + étoiles multicolores FoD (`fod_nebula_v63_256.png`)**. | Vide cosmique 100 % continu à l'intérieur en hover, étoiles bijou multicolores très nettes. |
+| **v64–v65** | Ajout du **4e shell additif `BrdHalo_DS` (`+0.520`, `prio=1`)** pour un vrai halo externe de hover. | En `v64` (`A=255, LS=20`), le flash post-Shadow Ball provoquait un voile blanc → corrigé en `v65` (`ARGB=0, LS=-1`, `ColorMask=ARGB(0)`). |
+| **v65–v66 (actuelle)** | Portraits CSS/HUD `v65` assortis (nébuleuse + étoiles FoD + oreilles/queue cramoisies + halo bordeaux/rose) + **`180` resets `CLR0`** (`NAir`, `SpecialNShoot`, etc.). | Empêche tout halo blanc résiduel en sortie de hover (`FitMewtwoMotionEtc_v66.pac` = `3 579 872 o`, `LOST=0` ; `FitMewtwo05_v65` = `801 982 o` `LZ11`). |
 
-## Pièges BrawlLib / ImDisk rencontrés
+## Pièges BrawlLib / Wii GX retenus
 
-1. **`BrawlLib.dll` est en 32 bits** : il faut impérativement passer par `C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe`.
-2. **Blocage au `Populate()` après renommage d’un matériau** : renommer `Body` → `Body_DS` sans renommer `Body_ExtMtl` → `Body_DS_ExtMtl` provoque un blocage de `BrawlLib` au rechargement.
-3. **`GXColorS10` a l’ordre `(A, R, G, B)`**, pas `(R, G, B, A)`.
-4. **`SRT0Node.FindOrCreateEntry(mat, 2, false)`** peut écraser `Texture0` : créer explicitement `SRT0EntryNode` + `SRT0TextureNode(texIndex, false)` résout le problème.
-5. **Ne jamais réécrire sur place un `.pac` ouvert avec `Export()`** : toujours lire depuis la sauvegarde (`backup_05/`), exporter vers un nouveau chemin, disposer le nœud source, puis vérifier par round-trip (`FromFile` + `Populate`).
-6. **`imdisk -d -m Z:` échoue souvent sur FAT32** (`Fonction incorrecte`) : utiliser `FileOptions::WriteThrough` + `$fs.Flush($true)`, puis `imdisk -D -m Z:` (majuscule), et **toujours** vérifier avec `7z l`.
-7. **Locale française dans BrawlCrate** : les champs `Vector2` dans l’UI attendent des virgules (`0,26 0,26`).
-8. **`TEX0Node.Replace($bmp)`** ne prend qu’1 argument ; pour changer de format pixel (ex. `CMPR` → `RGBA8` / `RGB565`), utiliser `TextureConverter::Get($fmt).EncodeTEX0Texture($bmp, 1)` puis `ReplaceRaw($map)` et restaurer `$texNode.Name`.
-9. **Ne jamais écrire dans `sd.raw` pendant que Dolphin est ouvert**.
+1. **Ne jamais rouvrir un `.pac` modifié de `>14` matériaux dans BrawlLib** (`Materials.Populate()` se fige) : export unique non compressé depuis `v25_pure`, patch binaire Python, puis `LZ77::Compact` avec un `ARCNode` factice (`0x11`).
+2. **`CullMode` inversé dans BrawlLib** : les faces avant (`Body_DS`) sont en **`Cull_Inside` (`2`)**, pas `Cull_Outside`.
+3. **`ColorMask` `CLR0`** : `0` = animer/écraser, `255` = protéger. Pour garantir `A=0` au repos et en sortie de hover, animer explicitement `ARGB` avec `ColorMask=(0,0,0,0)`.
+4. **Limites mémoire vérifiées** : `FitMewtwo05.pac` non compressé `<= 1 602 304 o` (`FitMewtwo44.pac`) ; `FitMewtwoMotionEtc.pac` `<= ~3 617 760 o`.
+5. **Brawl `CLR0` boucle sur `CHR0.FrameCount`** : ne jamais supposer qu'un `CLR0` plus long que la `CHR0` bouclera sans reset.
+6. **`Color0` vs `KColor0` dans `MDL0Material`** : les registres `KColor` ont le bit `23` (`0x800000`) activé ; `Color0` est le premier `E2/E3` sans ce bit, `KColor0` est en `E0/E1` avec ce bit.
+7. **Ne jamais modifier `sd.raw` pendant que Dolphin tourne** : utiliser `WriteThrough` + `Flush($true)` + `imdisk -D` + vérification `7z l`.

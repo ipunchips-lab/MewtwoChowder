@@ -1,135 +1,114 @@
-# Mewtwo Chowder / Dark Star — Project+FR (Wii / Dolphin)
+# Mewtwo Cosmic Chowder (`v65` / `v66`) — Project+FR (Wii / Dolphin)
 
-Skin custom pour **Mewtwo (slot 5 uniquement — `FitMewtwo05.pac`)** reproduisant un effet **« fenêtre vers le vide cosmique »** (style *Chowder* / *Dark Star* / *Path of Exile Shaper*) sur le pipeline graphique fixe **Nintendo Wii GX / NW4R**, avec :
+Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **Cosmic Fear Garou × Gargantua × Fountain of Dreams**, exploitant le pipeline fixe **Nintendo Wii GX / NW4R** :
 
-- **Vide cosmique abyssal + étoiles nettes (`RGBA8`)**, sans lumière, sans ombre et sans brouillard du stage (*100 % unlit*).
-- **Zéro contour interne au repos** : les membres qui se superposent (bras/torse, doigts/ventre, cuisse/queue) fusionnent en une seule découpe plate.
-- **Aura plasma rose néon montante** uniquement pendant le **Hover (`Fuwafuwa`)**, avec crêtes blanc-rosé animées en boucle continue de bas en haut.
-- **Transitions sans saut + boucle Hover invisible (`v10`)** : aucun reset brutal entre `Wait`, `Squat`, `Run`, `Jump`, `Attack` et `Hover`, et boucle plasma `SRT0` linéaire exacte (`-(N-1)/N`) sur `Fuwafuwa`.
-- **Portraits assortis** : écran de sélection ([MenSelchrFaceB270.brres](dist/project+/pf/menu/common/char_bust_tex/MenSelchrFaceB270.brres), `MenSelchrFaceB.276` avec yeux blancs) et HUD en match ([InfFace1356.brres](dist/project+/pf/info/portrite/InfFace1356.brres)).
-- **Isolation complète** : `FitMewtwo00.pac`..`04.pac` et `FitMewtwo.pac` (PSA/effets partagés) restent **100 % intacts**.
+- **Vide cosmique « Chowder » unlit (`fod_nebula_v63_256.png`)** : nébuleuses saphir/indigo/violet + étoiles multicolores fines inspirées du ciel de **Fountain of Dreams** (blanc, cyan, menthe/émeraude, or, magenta-orchidée, violet, corail), sans éclairage ni brouillard de stage et sans rayures d'os (`TM0 = TM1 = TM2 = PosMtx`).
+- **Yeux blancs cosmiques** : amande blanche douce avec anneau d'iris bleu cosmique (`eye_cosmic_iris_rgba_128.png`), fondue proprement sans cadre noir.
+- **Extrémités translucides (oreilles & bout de la queue uniquement)** : brume bordeaux/cramoisi sombre (`tail_bulb_v54_128.png`, alpha plafonné à `104/255` ≈ `41 %` d'opacité pour laisser transparaître le vide et les étoiles) appliquée en **coordonnées monde** (`TailJ5` + les `96` coins `TailJ6` inclus !). Pieds et mains restent en vide sombre pur.
+- **Contour externe uniquement (`BrdZOff` style Mr. Game & Watch, zéro ligne interne)** :
+  - **Au repos** : 3 shells fins réactifs à la lumière du stage (`Shader 7` 3-stage `LS=20`, base bordeaux/cramoisi `BrdGlow_DS` / `BrdAmber_DS` / `BrdCore_DS`, éclat blanc `1,65×` sous les projecteurs).
+  - **En hover (`Fuwafuwa`)** : vide cosmique pur intact à l'intérieur + étoiles indépendantes `v33` scintillantes (`Swap1/2/3`, `1 Hz`, `120°`) + **4e shell additif `BrdHalo_DS` (`+0.520`, invisible `ARGB=0` au repos et hors hover)** créant un halo externe rose → blanc éclatant.
+- **Portraits CSS & HUD assortis** (`MenSelchrFaceB270.brres` entrée `.276` uniquement + `InfFace1356.brres` `48×56`), avec **`19/20` autres portraits strictement identiques pixel-à-pixel** à l'original.
+- **Isolation & Netplay** : aucun fichier PSA/hitbox/ASM modifié. Les `180` animations combat/aériennes/spéciales (`NAir`, `SpecialNShoot`, etc.) réinitialisent proprement `BrdHalo_DS` à `(0,0,0,0)` pour éviter tout voile blanc résiduel.
 
-> Démo interactive du principe *Screen-Space UV / effet Chowder* : ouvre [assets/previews/chowder_effect_demo.html](assets/previews/chowder_effect_demo.html) dans un navigateur.
+| Repos (FoD) | Hover (FoD) | Portraits CSS & HUD |
+| :---: | :---: | :---: |
+| ![Mewtwo repos v63](assets/previews/v63_ingame_idle.jpg) | ![Mewtwo hover v63](assets/previews/v63_ingame_hover.jpg) | ![Portraits v65](assets/previews/portraits_v65_preview.png) |
 
-| Vide cosmique + étoiles (`v8`) | Vague plasma du Hover (`v7/v8`) |
-| :---: | :---: |
-| ![Apercu vide cosmique v8](assets/previews/dark_star_void_v8_preview.png) | ![Apercu vague plasma Hover](assets/previews/aura_wave_v7_preview.png) |
+| Évolution du fond spatial (`v9` → `v62` → `v63`) |
+| :---: |
+| ![Comparatif cosmique v9 v62 v63](assets/previews/v9_v62_v63_cosmos_compare.png) |
 
 ---
 
-## Contenu du dépôt
+## Deux packs disponibles (`dist/`)
 
+### 1. `dist/Minimal/` *(recommandé pour partage simple / BrawlOnline)*
 ```text
-dist/project+/pf/                 # Fichiers prets a copier dans la carte SD / sd.raw (slot 5)
+dist/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac   (801 982 o, LZ11)
+```
+Contient tout le skin (vide cosmique FoD + nébuleuses, yeux blancs, oreilles/queue cramoisies translucides, contour externe cramoisi réactif à la lumière). **Ne touche aucun fichier partagé.**
+
+### 2. `dist/Complete/` *(expérience complète Project+FR)*
+```text
+dist/Complete/project+/pf/
 ├── fighter/mewtwo/
-│   ├── FitMewtwo05.pac           # Modele + textures + shader TEV modifie (v9, ABC1/ST)
-│   └── FitMewtwoMotionEtc.pac    # SRT0 (Hover invisible) + CLR0 (aura rose) isoles (v10)
+│   ├── FitMewtwo05.pac            # Modele + textures + shaders TEV (v65, 801 982 o)
+│   └── FitMewtwoMotionEtc.pac     # Scintillement v33 + bloom Hover + 180 resets CLR0 (v66, 3 579 872 o)
 ├── info/portrite/
-│   └── InfFace1356.brres         # Portrait HUD en match (slot 5)
+│   └── InfFace1356.brres          # Portrait HUD en match (CI8 48x56, v65)
 └── menu/common/char_bust_tex/
-    └── MenSelchrFaceB270.brres   # CSP de selection de personnage (276 = slot 5)
-
-assets/
-├── textures/                     # Textures PNG finales (void, rim, wave, CSP, HUD)
-└── previews/                     # Planches d'apercu (v4, v5, v8, wave) + demo HTML
-
-scripts/
-├── make_void_v8.py               # Generateur procedural sans couture (vide + etoiles)
-├── make_aura_wave_v7.py          # Generateur procedural de la vague plasma rose
-├── build_darkstar_v10.ps1        # Patch complet BrawlLib.dll (32 bits) -> .pac (v9/v10)
-└── install_to_sdraw.ps1          # Installation sure dans sd.raw (ImDisk + WriteThrough + 7z)
-
-docs/
-└── ITERATIONS.md                 # Historique technique v1 -> v8, bugs et solutions
+    └── MenSelchrFaceB270.brres    # CSP selection (.276 detache, 19/20 intacts, v65)
 ```
 
-*(Les fichiers originaux non modifiés du jeu — `FitMewtwo00.pac`, `FitMewtwo.pac`, `backup_05/`, `sd.raw` — sont volontairement exclus du dépôt.)*
+*(Les fichiers originaux du jeu — `FitMewtwo00..04.pac`, `FitMewtwo.pac`, sauvegardes, `sd.raw` — sont exclus du dépôt.)*
+
+---
+
+## Compatibilité BrawlOnline / Netplay
+
+- **100 % cosmétique** : aucune modification de moveset, hitbox, frame data ou ASM → sans risque de désync.
+- **Attention à `FitMewtwoMotionEtc.pac`** : fichier partagé entre les costumes de Mewtwo. Les pistes ajoutées ne ciblent que `Body_DS`, `Head_DS` et `Brd*_DS` (`LOST = 0` vérifié contre la sauvegarde d'origine), mais si ton build possède déjà des animations custom dans `FitMewtwoMotionEtc.pac`, utilise `dist/Minimal/` ou régénère via `scripts/build_motionetc_v66.ps1`.
+- **Testé sur Project+FR / Dolphin** : `FitMewtwo05.pac` fait **`1 601 568 o`** décompressé (compressé **`801 982 o`** en `LZ11`), calibré sous `FitMewtwo44.pac` (`1 602 304 o`). Non testé sur Brawl vanilla / Wii réelle.
 
 ---
 
 ## Installation rapide (Project+FR / Dolphin)
 
-1. **Ferme Dolphin** (ne jamais écrire dans `sd.raw` pendant qu’il tourne).
-2. Copie le contenu de **`dist/project+/`** dans le dossier `project+/` de ta carte SD ou de ton `sd.raw` (en écrasant uniquement ces 4 fichiers).
-   - Sous Windows avec **ImDisk** et **7-Zip** :
-     ```powershell
-     .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw"
-     ```
-3. Lance le jeu et sélectionne **Mewtwo costume slot 5** (`FitMewtwo05`).
-   - *Pense à faire une sauvegarde de tes fichiers `FitMewtwo05.pac`, `FitMewtwoMotionEtc.pac`, `InfFace1356.brres` et `MenSelchrFaceB270.brres` originaux avant de remplacer.*
+1. **Ferme Dolphin** avant d'écrire sur `sd.raw`.
+2. Sauvegarde tes fichiers originaux (`FitMewtwo05.pac`, et si pack complet `FitMewtwoMotionEtc.pac`, `MenSelchrFaceB270.brres`, `InfFace1356.brres`).
+3. Avec **ImDisk** (et optionnellement **7-Zip** pour vérifier) :
+   ```powershell
+   # Pack complet
+   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Variant Complete
+
+   # Ou slot 5 autonome uniquement
+   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Variant Minimal
+   ```
+4. Sélectionne **Mewtwo costume slot 5**.
 
 ---
 
-## Comment ça fonctionne techniquement (Wii GX / NW4R)
+## Architecture technique (Wii GX / NW4R)
 
-Sur un moteur moderne (Unity, Unreal, League of Legends), un effet Chowder lit directement la position du pixel à l’écran (`SV_Position` / `gl_FragCoord`). Sur **Wii (GX)**, il n’y a pas de pixel shader programmable : tout passe par des **matrices de génération de coordonnées (`TexGen`)** et des **étages de mélange fixes (`TEV Stages`)**.
+### 1. Corps cosmique unlit sans couture d'os
+- Renommage `Body` → **`Body_DS`** et `Head` → **`Head_DS`** (avec `*_ExtMtl` obligatoires pour éviter le blocage BrawlLib `Materials.Populate()`).
+- Correction du Display List GX : les polygones de base encodent nativement `TM0..TM2 = PosMtx + 0x1E` (matrice 3×3 sans translation), ce qui crée des rayures zébrées aux joints d'os sous `EnvCamera`. Patch binaire direct : **`TM0 = TM1 = TM2 = PosMtx`** sur `polygon0..7` (`8 211` coins patchés).
+- `LightSetIndex = -1`, `FogIndex = -1`, `LightChannel0` en `MatSrc = Vertex` (non éclairé) pour lire le vertex color brut (`0..1`).
 
-### 1. Isolation du slot 5 (sans casser le Hover ni la Metal Box)
-Dans `FitMewtwoMotionEtc.pac`, l’animation `Fuwafuwa` (`PAT0`) cible les matériaux nommés `Body` et `Head`. Au départ, le Hover réaffichait la texture grise originale de la tête !
-- Renommer `Body` → **`Body_DS`** et `Head` → **`Head_DS`** dans `FitMewtwo05.pac` coupe ce remplacement.
-- **Piège critique BrawlLib** : il faut **impérativement** renommer aussi `Body_ExtMtl` → **`Body_DS_ExtMtl`** et `Head_ExtMtl` → **`Head_DS_ExtMtl`**, sinon `BrawlLib` se bloque au rechargement (`AutoMetalMaterials`).
-- Toutes les pistes `SRT0` et `CLR0` ajoutées dans `FitMewtwoMotionEtc.pac` ciblent uniquement `Body_DS` et `Head_DS` : les costumes `00..04` ne sont jamais affectés.
-
-### 2. Rendu 100 % « unlit » (vraie fenêtre vers l’espace)
-Pour supprimer toute sensation de volume 3D / plastique éclairé par les projecteurs du stage :
-- `LightSetIndex = -1`, `FogIndex = -1`
-- `C1ColorEnabled = false`, `C1AlphaEnabled = false`, `DiffuseFunction = Disabled`
-- `RasterColor = Zero` sur les stages TEV actifs (`Alpha` pur issu de `TextureAlpha`).
-
-### 3. Pipeline TEV `Shader 1` (3 textures natives `TM0..TM2` uniquement)
-On réutilise uniquement les **3 slots `TexMtx` natifs** de `polygon0..5` (pas de `TM3`, pas de registre temporaire `Color0` — voir [docs/ITERATIONS.md](docs/ITERATIONS.md) pour le bug de la v7 tout noir !) :
-
-| Slot / Texture | Format | Rôle | Mapping |
+### 2. Pipeline TEV `Shader 1` (`Stages 0..7`, `3` refs natives `TM0..TM2`)
+| Ref / Texture | Format | Rôle | Mapping |
 | :--- | :--- | :--- | :--- |
-| `Ref0` / `Mewtwo_Body` | `RGBA8` `256×256` | Vide noir + brume indigo douce + étoiles nettes | `EnvCamera / Geometry / ST / ABC1` (`Scale 0,28`) |
-| `Ref1` / `Edge` | `CMPR` `128×128` | Masque de silhouette Fresnel (fin) | `EnvCamera / Normals / STQ / ABC1` (natif) |
-| `Ref2` / `Mewtwo_Head` | `RGB565` `128×128` | Vague plasma magenta → blanc-rosé (Hover) | `EnvCamera / Geometry / ST / ABC1` (`Scale 0,38`) |
+| `Ref0` / `Mewtwo_Body` | `RGBA8` `256×256` | `fod_nebula_v63_256.png` (nébuleuse + étoiles FoD) | `EnvCamera / Geometry / ABC1 / ST` (`0.28`) |
+| `Ref1` / `Edge` | `CMPR` `128×128` | `tail_bulb_v54_128.png` (brume bordeaux/cramoisi) | `EnvCamera / Geometry / ABC1 / ST` (`0.32`) |
+| `Ref2` / `Mewtwo_Head` | `RGB565` `128×128` | `star_twinkle_v33_128.png` (`R/G/B` indépendants) | `EnvCamera / Geometry / ABC1 / ST` (`0.28`) |
 
-L’astuce consiste à calculer **d’abord** l’aura de Hover, **puis** à additionner l’espace par-dessus :
-1. **`Stage0` (`TexMap1` = `Edge`)** : `OutputColor = Edge × Color1`
-   *(au repos `Color1 = (0, 0, 0)` → `0` : zéro contour interne entre membres !)*
-2. **`Stage1` (`TexMap2` = `AuraWave`)** : `OutputColor = OutputColor × Wave`
-   *(au repos `0 × Wave = 0` ; en Hover → plasma rose/blanc sur le contour uniquement !)*
-3. **`Stage2` (`TexMap0` = `Space+Stars`)** : `OutputColor = clamp(OutputColor + Space)`
-4. **`Stage3`** : désactivé (`TexMap7`, passe-plat). `Stage4` est laissé intact pour les flashs de dégâts.
+- **`Stage0`** : neutralisé (`0`).
+- **`Stage1`** : `Mewtwo_Body` (vide cosmique FoD + nébuleuses).
+- **`Stages 2..4`** : `+ Swap1/2/3(star_twinkle_v33) * Color1/Color0/Color2` (3 couches d'étoiles déphasées de `120°`, `1 Hz`, `pow 3.2` — saphir, or champagne, argent-violet — activées en hover et naturellement lors d'une Ball'Ombre chargée).
+- **`Stage5`** : `lerp(OutputColor, TailBulb(Ref1), RasterAlpha)` (alpha `0..104/255` ≈ `41 %` max pour laisser transparaître le vide et les étoiles).
+- **`Stage6`** : `clamp(OutputColor + RasterColor)` (lueur cramoisie verrouillée jusqu'au bout des oreilles et de la queue).
+- **`Stage7`** : `clamp(OutputColor + KColor0)` (`0` au repos et en `v65` ; réservé pour teintes `CLR0`).
 
-> **Pourquoi `ABC1 / ST` (et pas `AB11`) ?** Sur un personnage de profil dans Smash, `Z` est l’axe **horizontal** du crâne (du nez à l’arrière de la tête). En `AB11`, `Z` est jeté et les étoiles s’étirent en traits laser horizontaux sur la tête ! `ABC1 / ST` garde `(X, Y, Z)` pour projeter des étoiles rondes identiques sur la tête, le corps, les membres et la queue (tout en évitant la division perspective `Q`), et la texture `dark_star_void_v8_256.png` isotrope supprime les anciennes rayures directionnelles sur la queue.
+> **Piège des os mono-bind (`TailJ5` / `TailJ6`)** : dans `polygon3`, les sommets mono-os sont stockés dans le **repère local de l'os** (`TailJ6`, `96` coins du bout arrondi de la queue : `rawZ ∈ [-1.00, 0.73]` alors que `worldZ ∈ [-20.75, -19.57]`). Le dégradé est calculé en **coordonnées monde de bind-pose** (`bone._frameMatrix * v` pour os seuls, position directe pour `Influence`).
 
-### 4. Animations `SRT0` (0-pop + boucle Hover invisible) et `CLR0` (aura Hover)
-- **`SRT0` (`102` entrées — `v10`)** :
-  - **Pourquoi ne plus scroller `Texture0` par animation ?** Dans Brawl, chaque changement d’animation (`Wait1 → Wait2`, `Wait1 → Squat`, `SquatWait → Wait1`) réinitialise le `SRT0` à la frame `0`, ce qui provoquait des sauts brutaux. En laissant `Texture0` ancré à `(0, 0)`, les transitions deviennent **100 % invisibles** tout en gardant le glissement *Chowder* naturel dès que Mewtwo bouge, respire, s’accroupit ou saute.
-  - **Sur `Fuwafuwa` (Hover, `61` frames en boucle)** : `Texture2` (`AuraWave`) va exactement de `0` à **`-60/61` (`-0,9836`)** avec tangente linéaire constante **`-1/61` (`-0,0164`)** → zéro frame dupliquée, boucle mathématiquement invisible.
-- **`CLR0` (`37` entrées)** :
-  - `ColorMask = A:255, R:0, G:0, B:0` (même masque que le `CLR0` officiel `Dark` : préserve l’Alpha et anime uniquement RGB).
-  - `Fuwafuwa` pulse `Color1` de façon périodique sur `61` frames entre `(255, 205, 232)` et `(255, 255, 255)`.
-  - `FuwafuwaEnd` redescend doucement (fade ease-out) vers `(0, 0, 0)` + **34 animations de reset** garantissent le retour immédiat à un contour nul dès la fin du Hover.
+### 3. Contour externe uniquement (`BrdZOff` style Mr. Game & Watch)
+- 4 shells gonflés le long des normales lissées (`+0.520 / +0.280 / +0.135 / +0.068`, `prio = 1..4`, `DepthTest = True`, `DepthUpdate = False`), dessinés **avant** le corps (`prio = 8`) : toute partie superposée masque automatiquement les lignes internes.
+- `BrdGlow_DS` / `BrdAmber_DS` / `BrdCore_DS` utilisent **`Shader 7` (3 étages)** : `Output = clamp(Color0 + RasterColor * (Color1 + Color2))` (`LS=20`, `Color1=255`, `Color2=165` → éclat blanc `1,65×` sous la lumière du stage).
+- `BrdHalo_DS` (`+0.520`, additif) est **non éclairé (`LS=-1`)** et à **`ARGB=(0,0,0,0)`** hors hover (masque `CLR0` `ARGB=0` animant les 4 canaux) pour empêcher tout voile blanc sous les overlays de `Shadow Ball` ou de `NAir`.
+
+### 4. Isolation stricte des portraits `CI8`
+Dans `MenSelchrFaceB270.brres`, les cartes `.271..276` partagent le même buffer pixels (`len=64` sur les cartes sœurs). Les 6 cartes ont été détachées en blocs `TEX0` contigus indépendants (`dataOff=0x40`, palette dédiée), permettant de modifier uniquement `.276` (`19/20` portraits vérifiés identiques par SHA-256 PNG décodé).
 
 ---
 
-## Reproduire le build depuis tes propres fichiers originaux
+## Scripts inclus (`scripts/`)
 
-Prérequis : Windows, **Python 3** (`numpy`, `pillow`), **BrawlCrate** (`BrawlLib.dll` 32 bits, ex. v0.42h1), et tes copies originales `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` dans un dossier `backup_05/`.
+| Script | Rôle |
+| :--- | :--- |
+| `make_fod_nebula.py` | Génère `assets/textures/fod_nebula_v63_256.png` à partir de la nébuleuse `v9` + étoiles multicolores FoD. |
+| `make_tail_bulb.py` | Génère `assets/textures/tail_bulb_v54_128.png` (brume bordeaux/cramoisi sans couture). |
+| `build_motionetc_v66.ps1` | Construit `FitMewtwoMotionEtc.pac` (`v66`, scintillement `v33`, bloom hover `BrdHalo_DS`, `180` resets `CLR0`, vérification `LOST=0`). |
+| `install_to_sdraw.ps1` | Flash sécurisé dans `sd.raw` (`WriteThrough` + `Flush` + `imdisk -D` + `7z l`). |
 
-```powershell
-# 1. (Optionnel) Regenerer les textures procedurales
-python .\scripts\make_void_v8.py
-python .\scripts\make_aura_wave_v7.py
-
-# 2. Compiler les .pac (imperativement en PowerShell 32 bits / SysWOW64)
-C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass `
-  -File .\scripts\build_darkstar_v10.ps1 `
-  -BackupDir "C:\chemin\vers\backup_05" `
-  -OutDir ".\out"
-```
-
----
-
-## Limites connues du moteur Wii GX
-
-- Sans code Gecko / shader custom moderne, **`EnvCamera + Geometry`** ne remplace pas totalement un vrai `gl_FragCoord` pixel-par-pixel : il peut subsister une légère dérive entre deux parties de la silhouette selon la pose et l’angle caméra.
-- La texture de fond est volontairement sobre et isotrope (peu de bandes directionnelles) pour éviter l’effet « verre courbé » autour de la queue et des chevilles.
-- Les particules (étoiles / rubans) ne sont pas ajoutées afin de ne pas toucher à `FitMewtwo.pac` (partagé avec tous les autres costumes).
-
-## Références
-- [Screen space Cosmic shader breakdown (Garrexus — Real Time VFX)](https://realtimevfx.com/t/screen-space-cosmic-shader-breakdown-unity-ase-shaders-textures-included/9753)
-- [BrawlCrate](https://github.com/soopercool101/BrawlCrate)
+*(Voir [docs/ITERATIONS.md](docs/ITERATIONS.md) pour le détail complet des itérations `v1 → v66` et des pièges BrawlLib / Wii GX.)*
