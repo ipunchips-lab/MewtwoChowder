@@ -1,6 +1,11 @@
-# Mewtwo Cosmic Chowder (`v100` / `v119` / `v83`) — Project+FR (Wii / Dolphin)
+# Mewtwo Cosmic Chowder — **Pink Stardust** & **Event Horizon** (Project+FR)
 
-Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **Cosmic Fear Garou × Gargantua × Fountain of Dreams**, exploitant le pipeline fixe **Nintendo Wii GX / NW4R** — **aucune modification de `FitMewtwo.pac`**, de PSA, de hitbox ou d'ASM.
+Collection de **2 skins cosmétiques 100 % isolés au slot 5 (`FitMewtwo05.pac`)**, inspirés de **Cosmic Fear Garou × Gargantua × Fountain of Dreams** :
+- **Pink Stardust** *(édition finale `v100` / `v119` / `v83`, dans `dist/Minimal/` et `dist/Complete/`)* : nébuleuse FoD, étoiles allégées `v79`, yeux cobalt *Mewtwo Strikes Back*, oreilles/bulbe vin-crimson translucides, **`6` coques additives** et **`58+` animations chorégraphiées**.
+- **Event Horizon** *(édition classique `v34` / `v33`, portraits `v35`, dans `dist/EventHorizon/`)* : vide cosmique sombre, étoiles scintillantes `v33` et **contour externe orange/or Gargantua** réactif à la lumière (`LS=20`).
+
+### Détails — **Pink Stardust** (`v100` / `v119` / `v83`)
+Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **Cosmic Fear Garou × Fountain of Dreams**, exploitant le pipeline fixe **Nintendo Wii GX / NW4R** — **aucune modification de `FitMewtwo.pac`**, de PSA, de hitbox ou d'ASM.
 
 - **Vide cosmique « Chowder » unlit (`fod_nebula_v63_256.png`, `RGB565`)** : nébuleuses saphir/indigo/violet + étoiles multicolores fines inspirées du ciel de **Fountain of Dreams** (`−131 Ko` vs `RGBA8`, erreur moyenne `1,54/255`), sans éclairage ni brouillard de stage et sans rayures d'os (`TM0 = TM1 = TM2 = PosMtx`).
 - **Étoiles scintillantes allégées (`star_twinkle_v79_128.png`, `RGB565`)** : **−63 % de pixels** vs `v33` (`7` croix fines + `14` micro-points sur 3 canaux `RGB` indépendants déphasés de `120°`), utilisées en **hover (`Fuwafuwa`)**, **entrée (`EntryR`)**, **Down Taunt agitée (`AppealLw`)** et **aspiration Neutral B (`Special(Air)NStart`)**.
@@ -40,6 +45,22 @@ dist/Complete/project+/pf/
 └── menu/common/char_bust_tex/
     └── MenSelchrFaceB270.brres    # CSP sélection (.276 détaché, 19/20 intacts, v83, 239 872 o)
 ```
+
+### 3. `dist/EventHorizon/` *(édition **Event Horizon** — contour orange/or Gargantua)*
+```text
+dist/EventHorizon/
+├── Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac         # v34 (699 876 o, LZ11)
+└── Complete/project+/pf/
+    ├── fighter/mewtwo/
+    │   ├── FitMewtwo05.pac                                    # v34 (699 876 o)
+    │   └── FitMewtwoMotionEtc.pac                             # v33 scintillement (3 527 392 o)
+    ├── info/portrite/InfFace1356.brres                        # HUD v35 (3 584 o)
+    └── menu/common/char_bust_tex/MenSelchrFaceB270.brres      # CSP v35 .276 (239 872 o)
+```
+
+| Portraits **Event Horizon** (`v35`) |
+| :---: |
+| ![Portraits Event Horizon](assets/previews/portraits_event_horizon_preview.png) |
 
 *(Les fichiers originaux du jeu — `FitMewtwo00..04.pac`, `FitMewtwo.pac`, sauvegardes, `sd.raw` — sont exclus du dépôt.)*
 
