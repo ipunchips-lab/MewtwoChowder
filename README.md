@@ -10,7 +10,7 @@ Collection de **2 skins cosmétiques 100 % co-installables côte à côte**, san
 
 | Pack | Slot | Complet / Full *(modèle + `MotionEtc` fusionné + portraits)* | Minimal *(modèle seul — Brawl Online)* |
 | :--- | :---: | :---: | :---: |
-| **Pink Stardust** *(finale `v101`/`v119`/`v83`)* | `05` (`.276`) | [PinkStardust-Complete.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete.zip) (`2,46 Mio`) | [PinkStardust-Minimal.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal.zip) (`538 Ko`) |
+| **Pink Stardust** *(finale `v101`/`v119`/`v83`)* | `05` (`.276`) | [PinkStardust-Complete.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete.zip) (`2,46 Mio`) | [PinkStardust-Minimal.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal.zip) (`606 Ko`, `ZIP_STORED`) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
 | **Event Horizon** *(classique `v34`/`v33`/`v35`, `*_EH`)* | `04` (`.275`) | [EventHorizon-Complete.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete.zip) (`2,44 Mio`) | [EventHorizon-Minimal.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal.zip) (`610 Ko`) |
 | **Pack Duo (les 2 ensemble)** | `04` + `05` | [Both-PinkStardust05-EventHorizon04.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/Both-PinkStardust05-EventHorizon04.zip) (`3,07 Mio`) | — |
 | **Patch CSP combiné** *(`.275` + `.276` seuls)* | `04` + `05` | [CSP-Patch-EventHorizon04-PinkStardust05.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/CSP-Patch-EventHorizon04-PinkStardust05.zip) (`76 Ko`) | — |
@@ -26,7 +26,7 @@ L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` 
 | **Fichiers requis** | `FitMewtwo05.pac` seul (`0` fichier partagé) | `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` + CSP/HUD |
 | **Importateur auto Brawl Online** | ✅ **Compatible 100 %** | ⚠️ Modèle seul importé (animations `MotionEtc` ignorées) |
 | **Taille `FitMewtwo05.pac` (LZ11 / brut)** | **`619 498 o` / `1 331 872 o`** *(−17 %)* | `745 622 o` / `1 555 104 o` |
-| **Taille ZIP** | **`550 502 o`** *(−15 %)* | `2 578 150 o` |
+| **Taille ZIP** | **`620 502 o`** *(`ZIP_STORED` + `README.txt`)* | `2 578 150 o` |
 | **Nébuleuse FoD sans couture (`fod_nebula_v101`)** | ✅ `RGB565`, wrap périodique | ✅ `RGB565`, wrap périodique |
 | **Oreilles & bulbe vin-crimson translucides** | ✅ (`alpha ≤ 104/255`) | ✅ (`alpha ≤ 104/255`) |
 | **Contour externe réactif à la lumière (`LS=20`)** | ✅ `3` shells (`BrdGlow/Amber/Core`) | ✅ `3` shells (`BrdGlow/Amber/Core`) |
