@@ -10,8 +10,8 @@ Collection de **2 skins cosmétiques 100 % co-installables côte à côte**, san
 
 | Pack | Slot | Complet / Full *(modèle + `MotionEtc` fusionné + portraits)* | Minimal *(modèle seul — Brawl Online)* |
 | :--- | :---: | :---: | :---: |
-| **Pink Stardust** *(finale `v102`/`v119`/`v83`)* | `05` (`.276`) | [PinkStardust-Complete-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v102.zip) (`2,46 Mio`) | [PinkStardust-Minimal-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v102.zip) (`606 Ko`, `ZIP_STORED`) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
-| **Event Horizon** *(classique `v36`/`v33`/`v35`, `*_EH`)* | `04` (`.275`) | [EventHorizon-Complete-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete-v36.zip) (`2,44 Mio`) | [EventHorizon-Minimal-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal-v36.zip) (`684 Ko`, `ZIP_STORED`) · [FitMewtwo04.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/EventHorizon/Minimal/project+/pf/fighter/mewtwo/FitMewtwo04.pac) |
+| **Pink Stardust** *(Full `v102` / Minimal `v103`)* | `05` (`.276`) | [PinkStardust-Complete-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v102.zip) (`2,46 Mio`) | [PinkStardust-Minimal-v103.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v103.zip) (`597 Ko`, `ZIP_STORED`) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
+| **Event Horizon** *(Full `v36` / Minimal `v37`, `*_EH`)* | `04` (`.275`) | [EventHorizon-Complete-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete-v36.zip) (`2,44 Mio`) | [EventHorizon-Minimal-v37.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal-v37.zip) (`673 Ko`, `ZIP_STORED`) · [FitMewtwo04.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/EventHorizon/Minimal/project+/pf/fighter/mewtwo/FitMewtwo04.pac) |
 | **Pack Duo (les 2 ensemble)** | `04` + `05` | [Both-PinkStardust05-v102-EventHorizon04-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/Both-PinkStardust05-v102-EventHorizon04-v36.zip) (`3,07 Mio`) | — |
 | **Patch CSP combiné** *(`.275` + `.276` seuls)* | `04` + `05` | [CSP-Patch-EventHorizon04-PinkStardust05.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/CSP-Patch-EventHorizon04-PinkStardust05.zip) (`76 Ko`) | — |
 
@@ -25,9 +25,9 @@ L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` 
 | :--- | :---: | :---: |
 | **Fichiers requis** | `FitMewtwo05.pac` seul (`0` fichier partagé) | `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` + CSP/HUD |
 | **Importateur auto Brawl Online** | ✅ **Compatible 100 %** | ⚠️ Modèle seul importé (animations `MotionEtc` ignorées) |
-| **Taille `FitMewtwo05.pac` (LZ11 / brut)** | **`619 504 o` / `1 331 872 o`** *(−17 %)* | `745 627 o` / `1 555 104 o` |
-| **Taille ZIP** | **`620 088 o`** *(`ZIP_STORED` + `README.txt`)* | `2 578 257 o` |
-| **Nébuleuse FoD sans couture (`fod_nebula_v101`)** | ✅ `RGB565`, wrap périodique | ✅ `RGB565`, wrap périodique |
+| **Taille `FitMewtwo05.pac` (LZ11 / brut)** | **`610 520 o` / `1 331 872 o`** *(−18 %)* | `745 627 o` / `1 555 104 o` |
+| **Taille ZIP** | **`611 105 o`** *(`ZIP_STORED` + `README.txt`)* | `2 578 257 o` |
+| **Nébuleuse FoD & étoiles** | ✅ **Points fins uniquement** (`0` grosse croix) | ✅ `fod_nebula_v101` + étoiles `v79` |
 | **Oreilles & bulbe vin-crimson translucides** | ✅ (`alpha ≤ 104/255`) | ✅ (`alpha ≤ 104/255`) |
 | **Contour externe réactif à la lumière (`LS=20`)** | ✅ `3` shells (`Cull_Outside` inverted hull) | ✅ `3` shells (`Cull_Outside` inverted hull) |
 | **Yeux iris cobalt (*Mewtwo Strikes Back*)** | ✅ **Allumés en permanence** (halo discret `118,134,178`) | ✅ **Dynamiques** (éteints au repos & `AppealHi`, forts sur hover/attaques) |
