@@ -1,4 +1,4 @@
-# Mewtwo Cosmic Chowder — **Pink Stardust** & **Event Horizon** (Project+FR)
+# Mewtwo Cosmic Chowder — **Event Horizon**, **Pink Stardust** & **Deep Space** (Project+FR)
 
 Collection de **3 skins cosmétiques 100 % co-installables côte à côte**, sans aucune modification de `FitMewtwo.pac` ni collision de matériaux :
 - **Event Horizon** — **slot `04`** *(gris, `FitMewtwo04.pac`, `InfFace1355.brres`, CSP `.275`, matériaux **`*_EH`**)* : nébuleuse enrichie sans croix et **contour externe ambre/or Gargantua** (`#FF862A` / `#FFA23C` / `#FFE098` en Minimal `v40`).
@@ -19,7 +19,7 @@ Collection de **3 skins cosmétiques 100 % co-installables côte à côte**, san
 
 ---
 
-## Comparatif **Minimal** vs **Full (`Complete`)** — Pink Stardust (`v101`)
+## Comparatif **Minimal** vs **Full (`Complete`)** — Pink Stardust (`v107` / `v102`)
 
 L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` (+ portraits) et ignore `FitMewtwoMotionEtc.pac` (et le moteur Brawl/P+ ne lit les `CLR0`/`SRT0` par coup que depuis `MotionEtc`). La version **Minimal** a donc été spécialement affinée pour rendre au mieux **sans `MotionEtc`**.
 
@@ -31,7 +31,7 @@ L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` 
 | **Taille ZIP** | **`646 318 o`** *(`ZIP_STORED` + `README.txt` + 3 PNG)* | `2 578 257 o` |
 | **Nébuleuse FoD & étoiles** | ✅ **`fod_nebula_v106_rich_256.png`** (enrichie sans croix, `0` point rouge/vert) | ✅ `fod_nebula_v101` + étoiles `v79` |
 | **Oreilles & bulbe vin-crimson translucides** | ✅ **UV0 pur lissé** (`ears_glow_uv_v106` / `tail_glow_uv_v106`, `0` ligne sur le front) | ✅ (`alpha ≤ 104/255`) |
-| **Contour externe (`Cull_Outside` inverted hull)** | ✅ `3` shells (`PS`: rose / `EH v40`: ambre-or `#FF862A` → `#FFA23C` → `#FFE098`) | ✅ `3` shells (`Cull_Outside` inverted hull) |
+| **Contour externe (`Cull_Outside` inverted hull)** | ✅ `PS`: rose · `EH v40`: ambre-or `#FF862A` → `#FFA23C` → `#FFE098` · `DP v1`: noir `#000000` (`2` shells) | ✅ `PS`/`EH`: `3` shells · `DP`: `2` shells `#000000` |
 | **Yeux iris cobalt (*Mewtwo Strikes Back*)** | ✅ **Allumés en permanence** (halo discret `118,134,178`) | ✅ **Dynamiques** (éteints au repos & `AppealHi`, forts sur hover/attaques) |
 | **Coques additives `Shader 9` (mains/pied/queue/oreilles/doigts)** | ❌ Retirées (`24` mats, `30` objs — zéro poids mort) | ✅ **`6` coques** (`34` mats, `36` objs, rampe continue `101` entrées) |
 | **Intensification / réactivité dynamique** | ⚠️ **ColAnim natifs P+** uniquement : `K0` doux sur corps (`×2 max`, avant oreilles/bulbe) | ✅ **`58+` animations chorégraphiées** (`K3` immunisé aux `ColAnim`, hover, smashs, taunts, aerials, Neutral/Side/Down B, throws, pummel) |
