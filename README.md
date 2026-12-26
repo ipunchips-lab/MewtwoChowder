@@ -1,8 +1,17 @@
 # Mewtwo Cosmic Chowder — **Pink Stardust** & **Event Horizon** (Project+FR)
 
 Collection de **2 skins cosmétiques 100 % isolés au slot 5 (`FitMewtwo05.pac`)**, inspirés de **Cosmic Fear Garou × Gargantua × Fountain of Dreams** :
-- **Pink Stardust** *(édition finale `v100` / `v119` / `v83`, dans `dist/Minimal/` et `dist/Complete/`)* : nébuleuse FoD, étoiles allégées `v79`, yeux cobalt *Mewtwo Strikes Back*, oreilles/bulbe vin-crimson translucides, **`6` coques additives** et **`58+` animations chorégraphiées**.
+- **Pink Stardust** *(édition finale `v100` / `v119` / `v83`, dans `dist/PinkStardust/Minimal/` et `dist/PinkStardust/Complete/`)* : nébuleuse FoD, étoiles allégées `v79`, yeux cobalt *Mewtwo Strikes Back*, oreilles/bulbe vin-crimson translucides, **`6` coques additives** et **`58+` animations chorégraphiées**.
 - **Event Horizon** *(édition classique `v34` / `v33`, portraits `v35`, dans `dist/EventHorizon/`)* : vide cosmique sombre, étoiles scintillantes `v33` et **contour externe orange/or Gargantua** réactif à la lumière (`LS=20`).
+
+## Téléchargements directs (1 clic)
+
+| Skin | Pack Complet *(modèle + `MotionEtc` + portraits CSS/HUD)* | Pack Minimal *(`FitMewtwo05.pac` seul)* |
+| :--- | :---: | :---: |
+| **Pink Stardust** *(finale `v100`/`v119`/`v83`)* | [PinkStardust-Complete.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete.zip) (`2,46 Mo`) | [PinkStardust-Minimal.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal.zip) (`636 Ko`) |
+| **Event Horizon** *(classique `v34`/`v33`/`v35`)* | [EventHorizon-Complete.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete.zip) (`2,41 Mo`) | [EventHorizon-Minimal.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal.zip) (`610 Ko`) |
+
+---
 
 ### Détails — **Pink Stardust** (`v100` / `v119` / `v83`)
 Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **Cosmic Fear Garou × Fountain of Dreams**, exploitant le pipeline fixe **Nintendo Wii GX / NW4R** — **aucune modification de `FitMewtwo.pac`**, de PSA, de hitbox ou d'ASM.
@@ -28,15 +37,15 @@ Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **C
 
 ## Deux packs disponibles (`dist/`)
 
-### 1. `dist/Minimal/` *(slot 5 autonome uniquement)*
+### 1. `dist/PinkStardust/Minimal/` *(slot 5 autonome uniquement)*
 ```text
-dist/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac   (745 766 o, LZ11)
+dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac   (745 766 o, LZ11)
 ```
 Contient tout le modèle, les textures optimisées et les shaders (`Shader 1`, `Shader 7`, `Shader 8`, `Shader 9`). **Ne touche aucun fichier partagé.**
 
-### 2. `dist/Complete/` *(expérience complète Project+FR)*
+### 2. `dist/PinkStardust/Complete/` *(expérience complète Project+FR)*
 ```text
-dist/Complete/project+/pf/
+dist/PinkStardust/Complete/project+/pf/
 ├── fighter/mewtwo/
 │   ├── FitMewtwo05.pac            # Modèle + shaders + 6 coques additive flares (v100, 745 766 o LZ11 / 1 555 104 o brut)
 │   └── FitMewtwoMotionEtc.pac     # 58+ anims chorégraphiées + resets propres (v119, 3 620 320 o, LOST=0)
@@ -95,10 +104,10 @@ Toutes les pistes ajoutées ciblent uniquement les matériaux propres au slot 5 
 3. Avec **ImDisk** (et optionnellement **7-Zip** pour vérifier) :
    ```powershell
    # Pack complet
-   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Variant Complete
+   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin PinkStardust -Variant Complete
 
-   # Ou slot 5 autonome uniquement
-   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Variant Minimal
+   # Ou Event Horizon complet (-Variant Minimal pour slot 5 seul)
+   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin EventHorizon -Variant Complete
    ```
 4. Sélectionne **Mewtwo costume slot 5**.
 

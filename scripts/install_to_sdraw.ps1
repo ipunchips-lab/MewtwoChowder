@@ -1,10 +1,11 @@
 param(
     [Parameter(Mandatory=$true)][string]$SdRawPath,
+    [ValidateSet('PinkStardust','EventHorizon')][string]$Skin = 'PinkStardust',
     [ValidateSet('Complete','Minimal')][string]$Variant = 'Complete',
     [string]$DriveLetter = 'Z'
 )
 $ErrorActionPreference = 'Stop'
-$distRoot = Join-Path (Split-Path -Parent $PSScriptRoot) "dist\$Variant\project+"
+$distRoot = Join-Path (Split-Path -Parent $PSScriptRoot) "dist\$Skin\$Variant\project+"
 if (-not (Test-Path $distRoot)) { throw "Missing package folder: $distRoot" }
 
 $dol = Get-Process -Name 'Dolphin*' -ErrorAction SilentlyContinue
@@ -24,7 +25,7 @@ try {
         $bytes = [IO.File]::ReadAllBytes($_.FullName)
         $fs = New-Object IO.FileStream($dst, [IO.FileMode]::Create, [IO.FileAccess]::Write, [IO.FileShare]::None, 65536, [IO.FileOptions]::WriteThrough)
         try { $fs.Write($bytes, 0, $bytes.Length); $fs.Flush($true) } finally { $fs.Dispose() }
-        Write-Output "Installed: project+\$rel ($($bytes.Length) B)"
+        Write-Output "Installed [$Skin/$Variant]: project+\$rel ($($bytes.Length) B)"
     }
 } finally {
     imdisk -D -m $mount
