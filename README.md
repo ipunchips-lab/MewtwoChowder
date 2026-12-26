@@ -21,10 +21,10 @@ Collection de **2 skins cosmétiques 100 % co-installables côte à côte**, san
 
 L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` (+ portraits) et ignore `FitMewtwoMotionEtc.pac` (et le moteur Brawl/P+ ne lit les `CLR0`/`SRT0` par coup que depuis `MotionEtc`). La version **Minimal** a donc été spécialement affinée pour rendre au mieux **sans `MotionEtc`**.
 
-| Critère | **Minimal** *(`v101`, Brawl Online)* | **Full / Complete** *(`v101` + `MotionEtc`)* |
+| Critère | **Minimal** *(`v103`, Brawl Online)* | **Full / Complete** *(`v102` + `MotionEtc`)* |
 | :--- | :---: | :---: |
 | **Fichiers requis** | `FitMewtwo05.pac` seul (`0` fichier partagé) | `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` + CSP/HUD |
-| **Importateur auto Brawl Online** | ✅ **Compatible 100 %** | ⚠️ Modèle seul importé (animations `MotionEtc` ignorées) |
+| **Importateur auto Brawl Online** | ✅ **Compatible 100 %** (rendu autonome) | ⚠️ **Via Brawl Online seul** : `MotionEtc` n'est pas importé (effets dynamiques inactifs) — **100 % actif en installation manuelle `sd.raw` / Dolphin** |
 | **Taille `FitMewtwo05.pac` (LZ11 / brut)** | **`610 520 o` / `1 331 872 o`** *(−18 %)* | `745 627 o` / `1 555 104 o` |
 | **Taille ZIP** | **`611 105 o`** *(`ZIP_STORED` + `README.txt`)* | `2 578 257 o` |
 | **Nébuleuse FoD & étoiles** | ✅ **Points fins uniquement** (`0` grosse croix) | ✅ `fod_nebula_v101` + étoiles `v79` |
@@ -43,7 +43,7 @@ L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` 
 
 ---
 
-### Détails — **Pink Stardust** (`v101` / `v119` / `v83`, slot `05`, `*_DS`)
+### Détails — **Pink Stardust** (`v102` Full / `v103` Minimal, `v119` / `v83`, slot `05`, `*_DS`)
 Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **Cosmic Fear Garou × Fountain of Dreams**, exploitant le pipeline fixe **Nintendo Wii GX / NW4R** — **aucune modification de `FitMewtwo.pac`**, de PSA, de hitbox ou d'ASM.
 
 - **Vide cosmique « Chowder » unlit (`fod_nebula_v101_256.png`, `RGB565`)** : nébuleuses saphir/indigo/violet à wrap périodique lissé (`seam_diff_X avg=1,39 max=15`, aucune étoile coupée sur le bord `x=0/255` ou `y=0/255`) + étoiles multicolores fines FoD.
