@@ -10,8 +10,8 @@ Collection de **2 skins cosmétiques 100 % co-installables côte à côte**, san
 
 | Pack | Slot | Complet / Full *(modèle + `MotionEtc` fusionné + portraits)* | Minimal *(modèle seul — Brawl Online)* |
 | :--- | :---: | :---: | :---: |
-| **Pink Stardust** *(Full `v102` / Minimal `v103`)* | `05` (`.276`) | [PinkStardust-Complete-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v102.zip) (`2,46 Mio`) | [PinkStardust-Minimal-v103.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v103.zip) (`597 Ko`, `ZIP_STORED`) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
-| **Event Horizon** *(Full `v36` / Minimal `v37`, `*_EH`)* | `04` (`.275`) | [EventHorizon-Complete-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete-v36.zip) (`2,44 Mio`) | [EventHorizon-Minimal-v37.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal-v37.zip) (`673 Ko`, `ZIP_STORED`) · [FitMewtwo04.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/EventHorizon/Minimal/project+/pf/fighter/mewtwo/FitMewtwo04.pac) |
+| **Pink Stardust** *(Full `v102` / Minimal `v107`)* | `05` (`.276`) | [PinkStardust-Complete-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v102.zip) (`2,46 Mio`) | [PinkStardust-Minimal-v107.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v107.zip) (`631 Ko`, `ZIP_STORED` + 3 PNG BO) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
+| **Event Horizon** *(Full `v36` / Minimal `v40`, `*_EH`)* | `04` (`.275`) | [EventHorizon-Complete-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete-v36.zip) (`2,44 Mio`) | [EventHorizon-Minimal-v40.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal-v40.zip) (`714 Ko`, `ZIP_STORED` + 3 PNG BO) · [FitMewtwo04.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/EventHorizon/Minimal/project+/pf/fighter/mewtwo/FitMewtwo04.pac) |
 | **Pack Duo (les 2 ensemble)** | `04` + `05` | [Both-PinkStardust05-v102-EventHorizon04-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/Both-PinkStardust05-v102-EventHorizon04-v36.zip) (`3,07 Mio`) | — |
 | **Patch CSP combiné** *(`.275` + `.276` seuls)* | `04` + `05` | [CSP-Patch-EventHorizon04-PinkStardust05.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/CSP-Patch-EventHorizon04-PinkStardust05.zip) (`76 Ko`) | — |
 
@@ -21,21 +21,21 @@ Collection de **2 skins cosmétiques 100 % co-installables côte à côte**, san
 
 L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` (+ portraits) et ignore `FitMewtwoMotionEtc.pac` (et le moteur Brawl/P+ ne lit les `CLR0`/`SRT0` par coup que depuis `MotionEtc`). La version **Minimal** a donc été spécialement affinée pour rendre au mieux **sans `MotionEtc`**.
 
-| Critère | **Minimal** *(`v103`, Brawl Online)* | **Full / Complete** *(`v102` + `MotionEtc`)* |
+| Critère | **Minimal** *(`v107`, Brawl Online)* | **Full / Complete** *(`v102` + `MotionEtc`)* |
 | :--- | :---: | :---: |
-| **Fichiers requis** | `FitMewtwo05.pac` seul (`0` fichier partagé) | `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` + CSP/HUD |
-| **Importateur auto Brawl Online** | ✅ **Compatible 100 %** (rendu autonome) | ⚠️ **Via Brawl Online seul** : `MotionEtc` n'est pas importé (effets dynamiques inactifs) — **100 % actif en installation manuelle `sd.raw` / Dolphin** |
-| **Taille `FitMewtwo05.pac` (LZ11 / brut)** | **`610 520 o` / `1 331 872 o`** *(−18 %)* | `745 627 o` / `1 555 104 o` |
-| **Taille ZIP** | **`611 105 o`** *(`ZIP_STORED` + `README.txt`)* | `2 578 257 o` |
-| **Nébuleuse FoD & étoiles** | ✅ **Points fins uniquement** (`0` grosse croix) | ✅ `fod_nebula_v101` + étoiles `v79` |
-| **Oreilles & bulbe vin-crimson translucides** | ✅ (`alpha ≤ 104/255`) | ✅ (`alpha ≤ 104/255`) |
-| **Contour externe réactif à la lumière (`LS=20`)** | ✅ `3` shells (`Cull_Outside` inverted hull) | ✅ `3` shells (`Cull_Outside` inverted hull) |
+| **Fichiers requis** | `FitMewtwo05.pac` + `csp.png` / `bp.png` / `stc.png` (`0` fichier partagé) | `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` + CSP/HUD |
+| **Importateur auto Brawl Online** | ✅ **Compatible 100 %** (rendu autonome + 3 PNG importés) | ⚠️ **Via Brawl Online seul** : `MotionEtc` n'est pas importé (effets dynamiques inactifs) — **100 % actif en installation manuelle `sd.raw` / Dolphin** |
+| **Taille `FitMewtwo05.pac` (LZ11 / brut)** | **`605 171 o` / `1 292 704 o`** *(−19 %)* | `745 627 o` / `1 555 104 o` |
+| **Taille ZIP** | **`646 318 o`** *(`ZIP_STORED` + `README.txt` + 3 PNG)* | `2 578 257 o` |
+| **Nébuleuse FoD & étoiles** | ✅ **`fod_nebula_v106_rich_256.png`** (enrichie sans croix, `0` point rouge/vert) | ✅ `fod_nebula_v101` + étoiles `v79` |
+| **Oreilles & bulbe vin-crimson translucides** | ✅ **UV0 pur lissé** (`ears_glow_uv_v106` / `tail_glow_uv_v106`, `0` ligne sur le front) | ✅ (`alpha ≤ 104/255`) |
+| **Contour externe (`Cull_Outside` inverted hull)** | ✅ `3` shells (`PS`: rose / `EH v40`: ambre-or `#FF862A` → `#FFA23C` → `#FFE098`) | ✅ `3` shells (`Cull_Outside` inverted hull) |
 | **Yeux iris cobalt (*Mewtwo Strikes Back*)** | ✅ **Allumés en permanence** (halo discret `118,134,178`) | ✅ **Dynamiques** (éteints au repos & `AppealHi`, forts sur hover/attaques) |
-| **Coques additives `Shader 9` (mains/pied/queue/oreilles/doigts)** | ❌ Retirées (`22` mats, `30` objs — zéro poids mort) | ✅ **`6` coques** (`34` mats, `36` objs, rampe continue `101` entrées) |
-| **Intensification / réactivité dynamique** | ⚠️ **ColAnim natifs P+** uniquement : `K0` doux sur corps/étoiles (`×2 max`, avant oreilles/bulbe) + `K1` doux pointes (`≤ +0,41`) + étoiles `NAir` | ✅ **`58+` animations chorégraphiées** (`K3` immunisé aux `ColAnim`, hover, smashs, taunts, aerials, Neutral/Side/Down B, throws, pummel) |
+| **Coques additives `Shader 9` (mains/pied/queue/oreilles/doigts)** | ❌ Retirées (`24` mats, `30` objs — zéro poids mort) | ✅ **`6` coques** (`34` mats, `36` objs, rampe continue `101` entrées) |
+| **Intensification / réactivité dynamique** | ⚠️ **ColAnim natifs P+** uniquement : `K0` doux sur corps (`×2 max`, avant oreilles/bulbe) | ✅ **`58+` animations chorégraphiées** (`K3` immunisé aux `ColAnim`, hover, smashs, taunts, aerials, Neutral/Side/Down B, throws, pummel) |
 | **Assombrissement abyssal (`AppealHi`, Neutral B, miss-tech)** | ❌ Non disponible sans `MotionEtc` | ✅ **`KColor2` (`Stage5`)** — oreilles & bulbe restent lumineux |
-| **Étoiles scintillantes en hover / `AppealLw` / Neutral B** | ❌ Non disponible sans `MotionEtc` | ✅ `star_twinkle_v79_128.png` (`SRT0` + `CLR0`) |
-| **Portraits CSS & HUD (`v83`)** | Fournis par l'utilisateur / Brawl Online | ✅ Inclus (`.276` isolé `19/20` intacts + `InfFace1356`) |
+| **Étoiles scintillantes en hover / `AppealLw` / Neutral B** | ❌ Retirées (`Stage 2/3/4` supprimés pour zéro fuite rouge/vert) | ✅ `star_twinkle_v79_128.png` (`SRT0` + `CLR0`) |
+| **Portraits CSS / BP / Stock** | ✅ **3 PNG inclus** (`csp.png` `128×160`, `bp.png` `48×56`, `stc.png` `32×32` recadré `CSP y=6..78`) | ✅ Inclus (`.276` isolé `19/20` intacts + `InfFace1356`) |
 
 | Aperçu co-installation (Slot `04` **Event Horizon** + Slot `05` **Pink Stardust**) |
 | :---: |
@@ -43,7 +43,7 @@ L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` 
 
 ---
 
-### Détails — **Pink Stardust** (`v102` Full / `v103` Minimal, `v119` / `v83`, slot `05`, `*_DS`)
+### Détails — **Pink Stardust** (`v102` Full / `v107` Minimal, `v119` / `v83`, slot `05`, `*_DS`)
 Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **Cosmic Fear Garou × Fountain of Dreams**, exploitant le pipeline fixe **Nintendo Wii GX / NW4R** — **aucune modification de `FitMewtwo.pac`**, de PSA, de hitbox ou d'ASM.
 
 - **Vide cosmique « Chowder » unlit (`fod_nebula_v101_256.png`, `RGB565`)** : nébuleuses saphir/indigo/violet à wrap périodique lissé (`seam_diff_X avg=1,39 max=15`, aucune étoile coupée sur le bord `x=0/255` ou `y=0/255`) + étoiles multicolores fines FoD.
@@ -64,8 +64,9 @@ Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **C
 
 ---
 
-### Détails — **Event Horizon** (`v34` / `v33`, portraits `v35`, slot `04`, `*_EH`)
-- Déplacé sur le **slot `04`** (`FitMewtwo04.pac`, `699 875 o` LZ11) avec renommage interne exact de longueur constante des 10 chaînes `*_DS → *_EH` + reconstruction vérifiée des arbres Patricia `ResDic` (`sec6` matériaux & `sec7` shaders) + **`Cull_Outside` (`v36`) sur les 3 shells `Brd*_EH`** (corrige les miniatures CSP blanches dans Brawl Online).
+### Détails — **Event Horizon** (`v36` Full / `v40` Minimal, portraits `v35`, slot `04`, `*_EH`)
+- Déplacé sur le **slot `04`** (`FitMewtwo04.pac`, `699 875 o` LZ11 en Full / **`689 176 o`** en Minimal `v40`) avec renommage interne exact de longueur constante des 10 chaînes `*_DS → *_EH` + reconstruction vérifiée des arbres Patricia `ResDic` (`sec6` matériaux & `sec7` shaders) + **`Cull_Outside` (`v36`) sur les 3 shells `Brd*_EH`** (corrige les miniatures CSP blanches dans Brawl Online).
+- **Minimal `v40` (spécial Brawl Online)** : `Stage 2/3/4` neutralisés (`0x08FFF0`, zéro fuite rouge/vert), nébuleuse enrichie sans croix (`eh_nebula_v38_rich_256.png`), contour recalibré en **ambre/or Gargantua** (`#FF862A` / `#FFA23C` / `#FFE098`) et 3 PNG (`csp.png`, `bp.png`, `stc.png`).
 - Animations `Fuwafuwa` (`SRT0` + `CLR0` `61f`) et `FuwafuwaEnd` (`CLR0` `14f`) copiées **frame par frame** (`0` diff RGB vs `v33`) sur `Body_EH` / `Head_EH`, avec **réinitialisations propres à `0`** sur les `190` autres animations `CLR0`.
 - Portraits CSS `.275` (`MenSelchrFaceB270.brres`, **`19/20` autres CSP identiques pixel-à-pixel** dont `.276` vanilla) et HUD `InfFace1355.brres` (`48×56` `CI8`).
 
@@ -78,16 +79,20 @@ Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **C
 ```text
 dist/
 ├── PinkStardust/
-│   ├── Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac        (619 498 o, v101 Brawl Online)
+│   ├── Minimal/
+│   │   ├── project+/pf/fighter/mewtwo/FitMewtwo05.pac            (605 171 o, v107 Brawl Online)
+│   │   └── csp.png / bp.png / stc.png                            (128×160 / 48×56 / 32×32 BO)
 │   └── Complete/project+/pf/
-│       ├── fighter/mewtwo/FitMewtwo05.pac                        (745 622 o, v101 Full *_DS)
+│       ├── fighter/mewtwo/FitMewtwo05.pac                        (745 627 o, v102 Full *_DS)
 │       ├── fighter/mewtwo/FitMewtwoMotionEtc.pac                 (3 642 592 o, fusionné *_DS + *_EH, LOST=0)
 │       ├── info/portrite/InfFace1356.brres                       (3 584 o, v83)
 │       └── menu/common/char_bust_tex/MenSelchrFaceB270.brres     (239 872 o, .276 seul, 19/20 intacts)
 ├── EventHorizon/
-│   ├── Minimal/project+/pf/fighter/mewtwo/FitMewtwo04.pac        (699 870 o, *_EH)
+│   ├── Minimal/
+│   │   ├── project+/pf/fighter/mewtwo/FitMewtwo04.pac            (689 176 o, v40 Brawl Online *_EH)
+│   │   └── csp.png / bp.png / stc.png                            (128×160 / 48×56 / 32×32 BO)
 │   └── Complete/project+/pf/
-│       ├── fighter/mewtwo/FitMewtwo04.pac                        (699 870 o, *_EH)
+│       ├── fighter/mewtwo/FitMewtwo04.pac                        (699 875 o, v36 Full *_EH)
 │       ├── fighter/mewtwo/FitMewtwoMotionEtc.pac                 (3 642 592 o, fusionné *_DS + *_EH, LOST=0)
 │       ├── info/portrite/InfFace1355.brres                       (3 584 o, v35)
 │       └── menu/common/char_bust_tex/MenSelchrFaceB270.brres     (239 872 o, .275 seul, 19/20 intacts)
@@ -146,11 +151,12 @@ dist/
 - **`Stage6–7`** : `lerp(PREV, tail_bulb_v54_128.png, RasterAlpha)` + pointe `RasterColor`.
 - **`Stage8–9`** : `clamp(PREV × (1 + KColor3)²)` (`0x8F0E0`, `kc8/9=15`) — jusqu'à `4,0×`.
 
-### `Shader 1` — **Minimal** (`9` stages, sans `MotionEtc` — Brawl Online)
-- **`Stage0`** : `0` · **`Stage1`** : `fod_nebula_v101_256.png` (`RGB565`) · **`Stages 2–4`** : étoiles `v79` (`Color1/0/2`, réagissent à `NAir`/hits).
-- **`Stage5`** : `clamp(PREV × (1 + KColor0))` (`0x8F0E0`, `kc5=12`) — **`1` passe douce (`max 2,0×`)** avant oreilles et bulbe (invincibilité / Ball'Ombre pleine charge sans voile blanc).
-- **`Stage6–7`** : `lerp(PREV, tail_bulb_v54_128.png, RasterAlpha)` + pointe `RasterColor`.
-- **`Stage8`** : `clamp(PREV + RasterAlpha × KColor1)` (`0x8FBE0`, `kc8=13`) — **`1` passe douce (`≤ +0,41`)** sur les pointes oreilles/bulbe pendant Neutral B.
+### `Shader 9` — **Minimal `v107`** (`4` stages UV0 pur, sans `MotionEtc` — Brawl Online)
+- Partagé à l'identique par **`Body_DS`**, **`Head_DS`** (`polygon1`) et **`Tail_DS`** (`polygon3`) — `polygon4` (bouche/langue) réassigné à `Body_DS`.
+- **`Stage0`** : `0` · **`Stage1`** : `fod_nebula_v106_rich_256.png` (`RGB565`, `EnvCamera`, zéro croix).
+- **`Stage2`** : `clamp(PREV × (1 + KColor0))` (`0x8F0E0`, `kc2=12`) — **`1` passe douce (`max 2,0×`)** avant oreilles et bulbe.
+- **`Stage3`** : `clamp(PREV + TEXC[tc1])` (`0x88FF0`, `tref=0x3C9`, **`XF 0x1041 = 0x0280` UV0 pur**, `Clamp/Clamp`, zéro `Color0`/`RASA`/`RASC`) : `ears_glow_uv_v106_128.png` (`Head_DS`), `tail_glow_uv_v106_128.png` (`Tail_DS`, `T1M=0`), `black_8.png` (`Body_DS`).
+- **`Stage 2/3/4` étoiles retirés** (`0` point rouge/vert sans `MotionEtc`).
 
 ---
 
@@ -163,7 +169,7 @@ dist/
 | `make_tail_bulb.py` | Génère `tail_bulb_v54_128.png` (brume vin-crimson sans couture). |
 | `make_star_twinkle_v79.py` | Génère `star_twinkle_v79_128.png` (`−63 %` de pixels vs `v33`). |
 | `make_eye_flare_v81.py` | Génère `eye_flare_v81_128.png` (anneau iris cobalt). |
-| `build_model_v101_minimal.ps1` | Construit **Minimal `v101`** (Brawl Online, `22` mats, `30` objs, halo cobalt fixe, `K0`/`K1` doux). |
+| `build_model_v107_minimal.ps1` | Construit **Minimal `v107`** (Brawl Online, `Shader 9` 4 stages UV0 pur partagé `Body/Head/Tail_DS`, `Black8`, `24` mats, `30` objs, halo cobalt fixe). |
 | `build_model_v100.ps1` | Construit **Full `v101`** (`Shader 1/7/8/9`, `6` coques flares, gonflage en espace monde). |
 | `patch_model_v100.py` | Patch binaire GX Display List (`TM0/1/2 = PosMtx`) + rampes `Clr0` par coin. |
 | `verify_model_v100_gx.py` | Vérifie les registres BP GX (`Shader 1`/`Shader 9`), `KColor2/3=0`, et `numEntries=101`. |
