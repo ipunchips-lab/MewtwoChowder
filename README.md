@@ -1,62 +1,76 @@
-# Mewtwo Cosmic Chowder (`v65` / `v66`) — Project+FR (Wii / Dolphin)
+# Mewtwo Cosmic Chowder (`v100` / `v119` / `v83`) — Project+FR (Wii / Dolphin)
 
-Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **Cosmic Fear Garou × Gargantua × Fountain of Dreams**, exploitant le pipeline fixe **Nintendo Wii GX / NW4R** :
+Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **Cosmic Fear Garou × Gargantua × Fountain of Dreams**, exploitant le pipeline fixe **Nintendo Wii GX / NW4R** — **aucune modification de `FitMewtwo.pac`**, de PSA, de hitbox ou d'ASM.
 
-- **Vide cosmique « Chowder » unlit (`fod_nebula_v63_256.png`)** : nébuleuses saphir/indigo/violet + étoiles multicolores fines inspirées du ciel de **Fountain of Dreams** (blanc, cyan, menthe/émeraude, or, magenta-orchidée, violet, corail), sans éclairage ni brouillard de stage et sans rayures d'os (`TM0 = TM1 = TM2 = PosMtx`).
-- **Yeux blancs cosmiques** : amande blanche douce avec anneau d'iris bleu cosmique (`eye_cosmic_iris_rgba_128.png`), fondue proprement sans cadre noir.
-- **Extrémités translucides (oreilles & bout de la queue uniquement)** : brume bordeaux/cramoisi sombre (`tail_bulb_v54_128.png`, alpha plafonné à `104/255` ≈ `41 %` d'opacité pour laisser transparaître le vide et les étoiles) appliquée en **coordonnées monde** (`TailJ5` + les `96` coins `TailJ6` inclus !). Pieds et mains restent en vide sombre pur.
-- **Contour externe uniquement (`BrdZOff` style Mr. Game & Watch, zéro ligne interne)** :
-  - **Au repos** : 3 shells fins réactifs à la lumière du stage (`Shader 7` 3-stage `LS=20`, base bordeaux/cramoisi `BrdGlow_DS` / `BrdAmber_DS` / `BrdCore_DS`, éclat blanc `1,65×` sous les projecteurs).
-  - **En hover (`Fuwafuwa`)** : vide cosmique pur intact à l'intérieur + étoiles indépendantes `v33` scintillantes (`Swap1/2/3`, `1 Hz`, `120°`) + **4e shell additif `BrdHalo_DS` (`+0.520`, invisible `ARGB=0` au repos et hors hover)** créant un halo externe rose → blanc éclatant.
-- **Portraits CSS & HUD assortis** (`MenSelchrFaceB270.brres` entrée `.276` uniquement + `InfFace1356.brres` `48×56`), avec **`19/20` autres portraits strictement identiques pixel-à-pixel** à l'original.
-- **Isolation & Netplay** : aucun fichier PSA/hitbox/ASM modifié. Les `180` animations combat/aériennes/spéciales (`NAir`, `SpecialNShoot`, etc.) réinitialisent proprement `BrdHalo_DS` à `(0,0,0,0)` pour éviter tout voile blanc résiduel.
+- **Vide cosmique « Chowder » unlit (`fod_nebula_v63_256.png`, `RGB565`)** : nébuleuses saphir/indigo/violet + étoiles multicolores fines inspirées du ciel de **Fountain of Dreams** (`−131 Ko` vs `RGBA8`, erreur moyenne `1,54/255`), sans éclairage ni brouillard de stage et sans rayures d'os (`TM0 = TM1 = TM2 = PosMtx`).
+- **Étoiles scintillantes allégées (`star_twinkle_v79_128.png`, `RGB565`)** : **−63 % de pixels** vs `v33` (`7` croix fines + `14` micro-points sur 3 canaux `RGB` indépendants déphasés de `120°`), utilisées en **hover (`Fuwafuwa`)**, **entrée (`EntryR`)**, **Down Taunt agitée (`AppealLw`)** et **aspiration Neutral B (`Special(Air)NStart`)**.
+- **Yeux psychiques cobalt (*Mewtwo Strikes Back*, `EyeFlare_DS` + `eye_flare_v92_64.png`, `RGB565` `64×64`)** : anneau d'iris bleu cobalt `#6571D6` / `#8AA1F0` (`0` au repos et yeux fermés sur `AppealHi`).
+- **Extrémités translucides vin-crimson / rubis (oreilles & bulbe de queue uniquement)** : brume `tail_bulb_v54_128.png` (`CMPR`, alpha plafonné à `104/255` ≈ `41 %`) calculée en **coordonnées monde de bind-pose** (`TailJ5` + les `96` coins `TailJ6` inclus ; pieds et mains restent en vide sombre au repos).
+- **Contour externe uniquement (`BrdZOff` style Mr. Game & Watch, `3` shells)** : `BrdGlow_DS` (`+0.28`), `BrdAmber_DS` (`+0.135`), `BrdCore_DS` (`+0.068`), réactifs à la lumière du stage (`Shader 7` `LS=20`, éclat blanc `1,65×`). `BrdHalo_DS` a été retiré pour libérer le budget mémoire.
+- **`6` coques additives unifiées (`Shader 9`, rampe continue `v98` sans coupure, `KColor3` immunisé au `ColAnim`)** : `LHandFlare_DS`, `RHandFlare_DS`, `RFootFlare_DS`, `TailFlare_DS`, `EarsFlare_DS` et **`FingFlare_DS`** (bouts de doigts seuls `|wx| ≥ 6.60`), toutes en **vin-crimson → rubis** (`R=245·t^1.75`, `G=52·t^2.35`, `B=126·t^1.80`, alpha unique `156..255` contre la déduplication `MDL0ColorNode`).
+- **Assombrissement `KColor2` immunisant oreilles & bulbe (`Shader 1` `Stage5`)** : le corps/nébuleuse/étoiles s'assombrissent (`AppealHi`, Neutral B `Hold`/`Max`, `DownBound`/`DownWait`/`DownDamage`) **avant** l'application des oreilles et du bulbe (`Stage6–7`), qui restent donc lumineux.
+- **Portraits CSS & HUD assortis (`v83`)** : `MenSelchrFaceB270.brres` (`.276` isolé, **`19/20` autres CSP identiques pixel-à-pixel**) + `InfFace1356.brres` (`48×56` `CI8`).
 
-| Repos (FoD) | Hover (FoD) | Portraits CSS & HUD |
+| Portraits CSS & HUD (`v83`) | Comparatif étoiles (`v33` vs `v79`) | Iris cobalt (`eye_flare_v81`) |
 | :---: | :---: | :---: |
-| ![Mewtwo repos v63](assets/previews/v63_ingame_idle.jpg) | ![Mewtwo hover v63](assets/previews/v63_ingame_hover.jpg) | ![Portraits v65](assets/previews/portraits_v65_preview.png) |
+| ![Portraits v83](assets/previews/portraits_v83_preview.png) | ![Étoiles v33 vs v79](assets/previews/twinkle_v33_vs_v79.png) | ![Iris cobalt v81](assets/previews/eye_flare_v81_preview.png) |
 
-| Évolution du fond spatial (`v9` → `v62` → `v63`) |
-| :---: |
-| ![Comparatif cosmique v9 v62 v63](assets/previews/v9_v62_v63_cosmos_compare.png) |
+| Repos (FoD, `v63`) | Comparatif cosmique (`v9` → `v62` → `v63`) |
+| :---: | :---: |
+| ![Mewtwo repos v63](assets/previews/v63_ingame_idle.jpg) | ![Comparatif cosmique](assets/previews/v9_v62_v63_cosmos_compare.png) |
 
 ---
 
 ## Deux packs disponibles (`dist/`)
 
-### 1. `dist/Minimal/` *(recommandé pour partage simple / BrawlOnline)*
+### 1. `dist/Minimal/` *(slot 5 autonome uniquement)*
 ```text
-dist/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac   (801 982 o, LZ11)
+dist/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac   (745 766 o, LZ11)
 ```
-Contient tout le skin (vide cosmique FoD + nébuleuses, yeux blancs, oreilles/queue cramoisies translucides, contour externe cramoisi réactif à la lumière). **Ne touche aucun fichier partagé.**
+Contient tout le modèle, les textures optimisées et les shaders (`Shader 1`, `Shader 7`, `Shader 8`, `Shader 9`). **Ne touche aucun fichier partagé.**
 
 ### 2. `dist/Complete/` *(expérience complète Project+FR)*
 ```text
 dist/Complete/project+/pf/
 ├── fighter/mewtwo/
-│   ├── FitMewtwo05.pac            # Modele + textures + shaders TEV (v65, 801 982 o)
-│   └── FitMewtwoMotionEtc.pac     # Scintillement v33 + bloom Hover + 180 resets CLR0 (v66, 3 579 872 o)
+│   ├── FitMewtwo05.pac            # Modèle + shaders + 6 coques additive flares (v100, 745 766 o LZ11 / 1 555 104 o brut)
+│   └── FitMewtwoMotionEtc.pac     # 58+ anims chorégraphiées + resets propres (v119, 3 620 320 o, LOST=0)
 ├── info/portrite/
-│   └── InfFace1356.brres          # Portrait HUD en match (CI8 48x56, v65)
+│   └── InfFace1356.brres          # Portrait HUD en match (CI8 48x56, v83, 3 584 o)
 └── menu/common/char_bust_tex/
-    └── MenSelchrFaceB270.brres    # CSP selection (.276 detache, 19/20 intacts, v65)
+    └── MenSelchrFaceB270.brres    # CSP sélection (.276 détaché, 19/20 intacts, v83, 239 872 o)
 ```
 
 *(Les fichiers originaux du jeu — `FitMewtwo00..04.pac`, `FitMewtwo.pac`, sauvegardes, `sd.raw` — sont exclus du dépôt.)*
 
 ---
 
-## Compatibilité BrawlOnline / Netplay
+## Chorégraphie des animations (`FitMewtwoMotionEtc.pac` `v119`)
 
-- **100 % cosmétique** : aucune modification de moveset, hitbox, frame data ou ASM → sans risque de désync.
-- **Attention à `FitMewtwoMotionEtc.pac`** : fichier partagé entre les costumes de Mewtwo. Les pistes ajoutées ne ciblent que `Body_DS`, `Head_DS` et `Brd*_DS` (`LOST = 0` vérifié contre la sauvegarde d'origine), mais si ton build possède déjà des animations custom dans `FitMewtwoMotionEtc.pac`, utilise `dist/Minimal/` ou régénère via `scripts/build_motionetc_v66.ps1`.
-- **Testé sur Project+FR / Dolphin** : `FitMewtwo05.pac` fait **`1 601 568 o`** décompressé (compressé **`801 982 o`** en `LZ11`), calibré sous `FitMewtwo44.pac` (`1 602 304 o`). Non testé sur Brawl vanilla / Wii réelle.
+Toutes les pistes ajoutées ciblent uniquement les matériaux propres au slot 5 (`Body_DS`, `Head_DS`, `EyeFlare_DS`, `LHandFlare_DS`, `RHandFlare_DS`, `RFootFlare_DS`, `TailFlare_DS`, `EarsFlare_DS`, `FingFlare_DS`, `Brd*_DS`), **`LOST = 0`** vérifié contre la sauvegarde d'origine, avec `EntryTarget` trié strictement en ordre croissant.
+
+| Catégorie | Animations | Effets |
+| :--- | :--- | :--- |
+| **Hover** | `Fuwafuwa` (`61f`), `FuwafuwaEnd` (`14f`) | Étoiles `v79` + intensification `K3` vin-crimson `(46,12,36) ↔ (98,34,76)` + yeux cobalt |
+| **Smashs & Up B** | `AttackS4S`, `AttackLw4`, `AttackHi4`, `*Hold`, `Special(Air)Hi*` | Boost corps `K3=(172,42,108)` + yeux cobalt (synchronisé sur les frames d'impact et la galaxie de l'up smash `f9–f39`) |
+| **Entrée & Victoires** | `EntryR` (`121f`), `Win1/2/3`, `Win1/2/3Wait` | Boost + étoiles (`EntryR` à partir du bras tendu `f24–f33`) ; lueur sereine `0,55×` sur `Win*Wait` |
+| **Up Taunt** | `AppealHi` (`126f`) | Yeux fermés (`0`), **respiration sombre `K2` `(118,126,106) ↔ (172,182,154)`** ; oreilles et bulbe restent lumineux |
+| **Down Taunt** | `AppealLw` (`120f`) | Différée à la rotation (`f20–f41`) : étoiles agitées (`3,5` cycles) + `K3=(212,54,132)` + yeux cobalt |
+| **Neutral B (Shadow Ball)** | `Special(Air)NStart/Hold/Max/Shoot/Cancel` | `Start` clair avec étoiles `v79` qui s'éteignent ; `Hold` sombre `(142,152,128)` ; `Max` abyssal `(210,220,194)` ; **bouts de doigts seuls (`FingFlare_DS`)** + flash de tir `Shoot` |
+| **Side B & Down B** | `Special(Air)S`, `Special(Air)SThrow`, `Special(Air)Lw` | Zéro boost corps/bulbe : **`RHandFlare_DS` + yeux cobalt** (Side B) ; **`EarsFlare_DS` (adouci `172,128,150`) + yeux cobalt** (Down B) |
+| **Aerials** | `AttackAirN`, `F`, `B`, `Hi`, `Lw` | Nair (`Ears`+`Eye` pulse) ; Fair (`LHand` long `f2–f16`) ; Bair/Uair (`TailFlare`) ; Dair (`RFoot` stomp `f17–f22`) |
+| **Tilts, Jab & Dash** | `AttackS3*`, `AttackLw3`, `AttackHi3`, `Attack11`, `Attack100*`, `AttackDash` | Ftilt/Dtilt/Utilt (`TailFlare`) ; Jab (`RHand`) ; Rapid Jab (`LHand` pulse `7f`) ; Dash Attack (2 mains `f9–f28`) |
+| **Grab / Pummel / Throws** | `CatchAttack`, `ThrowF`, `ThrowB`, `ThrowHi`, `ThrowLw` | Pummel (`Eye` cobalt + `RHand` cloche) ; Fthrow (`Eye`+`Ears`+`RHand`) ; Bthrow (`Eye`+`Ears`+`LHand`) ; Uthrow (`Ears` tout du long + boost corps/yeux `f41`) ; Dthrow (`TailFlare` impact sol `f14–f24`) |
+| **Miss-tech au sol** | `DownBoundU/D`, `DownWaitU/D`, `DownDamageU/D` | Chute dans l'ombre puis **respiration lente `K2` `(118,126,106) ↔ (172,182,154)`** ; oreilles et bulbe restent lumineux |
+
+*(Les `137` autres animations sont réinitialisées proprement à `0`.)*
 
 ---
 
 ## Installation rapide (Project+FR / Dolphin)
 
 1. **Ferme Dolphin** avant d'écrire sur `sd.raw`.
-2. Sauvegarde tes fichiers originaux (`FitMewtwo05.pac`, et si pack complet `FitMewtwoMotionEtc.pac`, `MenSelchrFaceB270.brres`, `InfFace1356.brres`).
+2. Sauvegarde tes fichiers originaux (`FitMewtwo05.pac`, et pour le pack complet `FitMewtwoMotionEtc.pac`, `MenSelchrFaceB270.brres`, `InfFace1356.brres`).
 3. Avec **ImDisk** (et optionnellement **7-Zip** pour vérifier) :
    ```powershell
    # Pack complet
@@ -71,34 +85,19 @@ dist/Complete/project+/pf/
 
 ## Architecture technique (Wii GX / NW4R)
 
-### 1. Corps cosmique unlit sans couture d'os
-- Renommage `Body` → **`Body_DS`** et `Head` → **`Head_DS`** (avec `*_ExtMtl` obligatoires pour éviter le blocage BrawlLib `Materials.Populate()`).
-- Correction du Display List GX : les polygones de base encodent nativement `TM0..TM2 = PosMtx + 0x1E` (matrice 3×3 sans translation), ce qui crée des rayures zébrées aux joints d'os sous `EnvCamera`. Patch binaire direct : **`TM0 = TM1 = TM2 = PosMtx`** sur `polygon0..7` (`8 211` coins patchés).
-- `LightSetIndex = -1`, `FogIndex = -1`, `LightChannel0` en `MatSrc = Vertex` (non éclairé) pour lire le vertex color brut (`0..1`).
+### `Shader 1` (`10` stages, sans collision `ColAnim`)
+Les `ColAnim` globaux de Project+ écrivent dans **`Color0/1/2`**, **`KColor0`** et **`KColor1`** (par ex. Ball'Ombre chargée, Invincibilité, `NAir`). Seuls **`KColor2`** et **`KColor3`** sont 100 % propres :
+- **`Stage0`** : `0` (neutralisé).
+- **`Stage1`** : `Mewtwo_Body` (`fod_nebula_v63_256.png`, `RGB565`).
+- **`Stages 2–4`** : `+ Swap1/2/3(star_twinkle_v79_128.png, RGB565) × Color1/Color0/Color2`.
+- **`Stage5`** : `clamp(PREV × (1 − KColor2))` (`BP 0xca=0xcf0e0`, `kc5=14`) — **assombrit le corps avant les oreilles et le bulbe**.
+- **`Stage6`** : `lerp(PREV, tail_bulb_v54_128.png, RasterAlpha)` (`CMPR`, `alpha ≤ 104/255`).
+- **`Stage7`** : `clamp(PREV + RasterColor)` (pointe vin-crimson verrouillée, non assombrie).
+- **`Stages 8–9`** : `clamp(PREV × (1 + KColor3)²)` (`BP 0xd0/0xd2=0x8f0e0`, `kc8/9=15`) — jusqu'à `4,0×`, noirs préservés.
 
-### 2. Pipeline TEV `Shader 1` (`Stages 0..7`, `3` refs natives `TM0..TM2`)
-| Ref / Texture | Format | Rôle | Mapping |
-| :--- | :--- | :--- | :--- |
-| `Ref0` / `Mewtwo_Body` | `RGBA8` `256×256` | `fod_nebula_v63_256.png` (nébuleuse + étoiles FoD) | `EnvCamera / Geometry / ABC1 / ST` (`0.28`) |
-| `Ref1` / `Edge` | `CMPR` `128×128` | `tail_bulb_v54_128.png` (brume bordeaux/cramoisi) | `EnvCamera / Geometry / ABC1 / ST` (`0.32`) |
-| `Ref2` / `Mewtwo_Head` | `RGB565` `128×128` | `star_twinkle_v33_128.png` (`R/G/B` indépendants) | `EnvCamera / Geometry / ABC1 / ST` (`0.28`) |
-
-- **`Stage0`** : neutralisé (`0`).
-- **`Stage1`** : `Mewtwo_Body` (vide cosmique FoD + nébuleuses).
-- **`Stages 2..4`** : `+ Swap1/2/3(star_twinkle_v33) * Color1/Color0/Color2` (3 couches d'étoiles déphasées de `120°`, `1 Hz`, `pow 3.2` — saphir, or champagne, argent-violet — activées en hover et naturellement lors d'une Ball'Ombre chargée).
-- **`Stage5`** : `lerp(OutputColor, TailBulb(Ref1), RasterAlpha)` (alpha `0..104/255` ≈ `41 %` max pour laisser transparaître le vide et les étoiles).
-- **`Stage6`** : `clamp(OutputColor + RasterColor)` (lueur cramoisie verrouillée jusqu'au bout des oreilles et de la queue).
-- **`Stage7`** : `clamp(OutputColor + KColor0)` (`0` au repos et en `v65` ; réservé pour teintes `CLR0`).
-
-> **Piège des os mono-bind (`TailJ5` / `TailJ6`)** : dans `polygon3`, les sommets mono-os sont stockés dans le **repère local de l'os** (`TailJ6`, `96` coins du bout arrondi de la queue : `rawZ ∈ [-1.00, 0.73]` alors que `worldZ ∈ [-20.75, -19.57]`). Le dégradé est calculé en **coordonnées monde de bind-pose** (`bone._frameMatrix * v` pour os seuls, position directe pour `Influence`).
-
-### 3. Contour externe uniquement (`BrdZOff` style Mr. Game & Watch)
-- 4 shells gonflés le long des normales lissées (`+0.520 / +0.280 / +0.135 / +0.068`, `prio = 1..4`, `DepthTest = True`, `DepthUpdate = False`), dessinés **avant** le corps (`prio = 8`) : toute partie superposée masque automatiquement les lignes internes.
-- `BrdGlow_DS` / `BrdAmber_DS` / `BrdCore_DS` utilisent **`Shader 7` (3 étages)** : `Output = clamp(Color0 + RasterColor * (Color1 + Color2))` (`LS=20`, `Color1=255`, `Color2=165` → éclat blanc `1,65×` sous la lumière du stage).
-- `BrdHalo_DS` (`+0.520`, additif) est **non éclairé (`LS=-1`)** et à **`ARGB=(0,0,0,0)`** hors hover (masque `CLR0` `ARGB=0` animant les 4 canaux) pour empêcher tout voile blanc sous les overlays de `Shadow Ball` ou de `NAir`.
-
-### 4. Isolation stricte des portraits `CI8`
-Dans `MenSelchrFaceB270.brres`, les cartes `.271..276` partagent le même buffer pixels (`len=64` sur les cartes sœurs). Les 6 cartes ont été détachées en blocs `TEX0` contigus indépendants (`dataOff=0x40`, palette dédiée), permettant de modifier uniquement `.276` (`19/20` portraits vérifiés identiques par SHA-256 PNG décodé).
+### `Shader 8` (`EyeFlare_DS`) & `Shader 9` (`6` coques vin-crimson)
+- **`Shader 8`** (`EyeFlare_DS`, `eyeF_polygon8/9`) : `Tex(Edge2) × Color0`, `Blend One/One`, `ZMode=0x7`, `eye_flare_v92_64.png` (`64×64 RGB565`).
+- **`Shader 9`** (`LHandFlare_DS`, `RHandFlare_DS`, `RFootFlare_DS`, `TailFlare_DS`, `EarsFlare_DS`, `FingFlare_DS`) : sans texture, **`clamp(RasterColor × KColor3)`**, `Blend One/One`, `ZMode=0x7`, `DrawPriority=10`, **`KColor3=0` au repos**.
 
 ---
 
@@ -106,9 +105,14 @@ Dans `MenSelchrFaceB270.brres`, les cartes `.271..276` partagent le même buffer
 
 | Script | Rôle |
 | :--- | :--- |
-| `make_fod_nebula.py` | Génère `assets/textures/fod_nebula_v63_256.png` à partir de la nébuleuse `v9` + étoiles multicolores FoD. |
-| `make_tail_bulb.py` | Génère `assets/textures/tail_bulb_v54_128.png` (brume bordeaux/cramoisi sans couture). |
-| `build_motionetc_v66.ps1` | Construit `FitMewtwoMotionEtc.pac` (`v66`, scintillement `v33`, bloom hover `BrdHalo_DS`, `180` resets `CLR0`, vérification `LOST=0`). |
+| `make_fod_nebula.py` | Génère `fod_nebula_v63_256.png` (nébuleuse `v9` + étoiles multicolores FoD). |
+| `make_tail_bulb.py` | Génère `tail_bulb_v54_128.png` (brume vin-crimson sans couture). |
+| `make_star_twinkle_v79.py` | Génère `star_twinkle_v79_128.png` (`−63 %` de pixels vs `v33`). |
+| `make_eye_flare_v81.py` | Génère `eye_flare_v81_128.png` (anneau iris cobalt *Mewtwo Strikes Back* ; réduit en `64×64` pour `eye_flare_v92_64.png`). |
+| `build_model_v100.ps1` | Construit le `.pac` modèle décompressé (`Shader 1/7/8/9`, `6` coques flares, gonflage en espace monde). |
+| `patch_model_v100.py` | Patch binaire GX Display List (`TM0/1/2 = PosMtx`) + rampes `Clr0` par coin (`polygon1/3` + 6 coques). |
+| `verify_model_v100_gx.py` | Vérifie les registres BP GX (`Shader 1`/`Shader 9`), `KColor2/3=0`, et `numEntries=101` sans déduplication. |
+| `build_motionetc_v119.ps1` | Construit `FitMewtwoMotionEtc.pac` (`v119`, `EntryTarget` trié, `LOST=0`). |
 | `install_to_sdraw.ps1` | Flash sécurisé dans `sd.raw` (`WriteThrough` + `Flush` + `imdisk -D` + `7z l`). |
 
-*(Voir [docs/ITERATIONS.md](docs/ITERATIONS.md) pour le détail complet des itérations `v1 → v66` et des pièges BrawlLib / Wii GX.)*
+*(Voir [docs/ITERATIONS.md](docs/ITERATIONS.md) pour le journal complet `v1 → v100` / `v119` et tous les pièges Wii GX / BrawlLib.)*
