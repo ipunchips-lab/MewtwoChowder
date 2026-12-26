@@ -22,6 +22,20 @@ Three **co-installable** cosmic skins for **Project+FR** and **Brawl Online** �
 
 ---
 
+## In-Game Screenshots
+
+| **Event Horizon** *(in-game, amber-gold rim)* | **Pink Stardust** *(in-game, hover + crimson bulb)* |
+| :---: | :---: |
+| ![Event Horizon in-game](assets/previews/event-horizon/ingame_stadium.jpg) | ![Pink Stardust in-game](assets/previews/pink-stardust/ingame_hover_hd.jpg) |
+
+| **Brawl Online 3D Preview** *(Pink Stardust Minimal `v107` & Event Horizon Minimal `v40`)* |
+| :---: |
+| ![Brawl Online 3D preview](assets/previews/bo_3d_preview_ps_eh.png) |
+
+*(A **Deep Space** in-game screenshot can be added here next.)*
+
+---
+
 ## The 3 Skins at a Glance
 
 | **Event Horizon** (`04`, `*_EH`) | **Pink Stardust** (`05`, `*_DS`) | **Deep Space** (`06`, `*_DP`) |
@@ -90,9 +104,9 @@ Since Brawl Online's importer skips `MotionEtc`, close **Brawl Online / WiiCompi
 <details>
 <summary><b>Pink Stardust Gallery</b> (<code>v104-A</code> nebula comparison, in-game shots, cobalt iris, <code>v79</code> stars)</summary>
 
-| Nebula `v101` vs **`v104-A`** | In-game — idle (FoD) | In-game — hover (FoD) |
-| :---: | :---: | :---: |
-| ![Nebula v101 vs v104-A](assets/previews/pink-stardust/nebula_v101_vs_v104_A.png) | ![Mewtwo idle](assets/previews/pink-stardust/v63_ingame_idle.jpg) | ![Mewtwo hover](assets/previews/pink-stardust/v63_ingame_hover.jpg) |
+| Nebula `v101` vs **`v104-A`** | Action flash (in-game) | In-game — idle (FoD) | In-game — hover (FoD) |
+| :---: | :---: | :---: | :---: |
+| ![Nebula v101 vs v104-A](assets/previews/pink-stardust/nebula_v101_vs_v104_A.png) | ![Pink Stardust action flash](assets/previews/pink-stardust/ingame_flash.jpg) | ![Mewtwo idle](assets/previews/pink-stardust/v63_ingame_idle.jpg) | ![Mewtwo hover](assets/previews/pink-stardust/v63_ingame_hover.jpg) |
 
 | Twinkle stars (`v33` vs `v79`) | Cobalt iris (*Mewtwo Strikes Back*) | Cosmos history (`v9` → `v62` → `v63`) |
 | :---: | :---: | :---: |
