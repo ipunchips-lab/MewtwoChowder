@@ -32,11 +32,13 @@ Three **co-installable** cosmic skins for **Project+FR** and **Brawl Online** â€
 | :---: | :---: |
 | ![Pink Stardust idle](assets/previews/pink-stardust/ingame_idle.jpg) | ![Pink Stardust Shadow Ball](assets/previews/pink-stardust/ingame_shadowball.jpg) |
 
+| **Deep Space `v1`** *(pose â€” jet-black rim)* | **Deep Space `v1`** *(airborne / Shadow Ball)* |
+| :---: | :---: |
+| ![Deep Space pose](assets/previews/deep-space/ingame_pose.jpg) | ![Deep Space action](assets/previews/deep-space/ingame_action.jpg) |
+
 | **Event Horizon Minimal `v40`** *(Brawl Online)* | **Brawl Online 3D Preview** *(`PS v107` & `EH v40`)* |
 | :---: | :---: |
 | ![Event Horizon Minimal](assets/previews/event-horizon/ingame_stadium.jpg) | ![Brawl Online 3D preview](assets/previews/bo_3d_preview_ps_eh.png) |
-
-*(A fresh **Deep Space** in-game capture can be added next once recorded.)*
 
 ---
 
