@@ -1,19 +1,21 @@
 # Mewtwo Cosmic Chowder — **Pink Stardust** & **Event Horizon** (Project+FR)
 
-Collection de **2 skins cosmétiques 100 % co-installables côte à côte**, sans aucune modification de `FitMewtwo.pac` ni collision de matériaux :
-- **Event Horizon** — **slot `04`** *(gris, `FitMewtwo04.pac`, `InfFace1355.brres`, CSP `.275`, matériaux **`*_EH`**)* : vide cosmique sombre, étoiles scintillantes `v33` et **contour externe orange/or Gargantua** réactif à la lumière (`LS=20`).
-- **Pink Stardust** — **slot `05`** *(jaune, `FitMewtwo05.pac`, `InfFace1356.brres`, CSP `.276`, matériaux **`*_DS`**)* : nébuleuse FoD sans couture (`v101`), étoiles allégées `v79`, yeux cobalt *Mewtwo Strikes Back*, oreilles/bulbe vin-crimson translucides — déclinée en **Minimal (spécial Brawl Online)** et **Full / Complete (`58+` animations)**.
+Collection de **3 skins cosmétiques 100 % co-installables côte à côte**, sans aucune modification de `FitMewtwo.pac` ni collision de matériaux :
+- **Event Horizon** — **slot `04`** *(gris, `FitMewtwo04.pac`, `InfFace1355.brres`, CSP `.275`, matériaux **`*_EH`**)* : nébuleuse enrichie sans croix et **contour externe ambre/or Gargantua** (`#FF862A` / `#FFA23C` / `#FFE098` en Minimal `v40`).
+- **Pink Stardust** — **slot `05`** *(jaune, `FitMewtwo05.pac`, `InfFace1356.brres`, CSP `.276`, matériaux **`*_DS`**)* : nébuleuse FoD sans couture (`v101` / `v106`), étoiles allégées `v79`, yeux cobalt *Mewtwo Strikes Back*, oreilles/bulbe vin-crimson translucides — déclinée en **Minimal (spécial Brawl Online)** et **Full / Complete (`58+` animations)**.
+- **Deep Space** — **slot `06`** *(vert, `FitMewtwo06.pac`, `InfFace1357.brres`, CSP `.277`, matériaux **`*_DP`**)* : dérivé d'Event Horizon avec **contour noir obsidienne net** (`BrdAmber_DP` / `BrdCore_DP` `#000000` `A=255`, `BrdGlow_DP` retiré) et portraits assortis.
 
-> **Co-installation (GameBanana / drag-and-drop)** : les deux packs `Complete` embarquent le **même `FitMewtwoMotionEtc.pac` fusionné** (`*_DS` + `*_EH`, **`LOST = 0`**). Installer un skin après l'autre ne casse donc **jamais** les animations du premier. Si tu installes les **deux** skins en même temps, ajoute simplement le patch CSP combiné (`CSP-Patch-EventHorizon04-PinkStardust05.zip`) pour afficher **`.275` + `.276`** simultanément (ou utilise directement `Both-PinkStardust05-EventHorizon04.zip`).
+> **Co-installation (GameBanana / drag-and-drop)** : **`All3`** et **`DeepSpace-Complete-v1`** embarquent le **`FitMewtwoMotionEtc.pac` fusionné 3 skins** (`*_DS` + `*_EH` + `*_DP`, **`3 663 072 o`**, **`LOST = 0`**). Pour afficher **`.275` + `.276` + `.277`** simultanément, utilise `CSP-Patch-EH04-PS05-DP06.zip` (ou directement `All3-EH04-v36-PS05-v102-DP06-v1.zip`). *(Les archives validées `PinkStardust-Complete-v102.zip` et `EventHorizon-Complete-v36.zip` restent inchangées en 2 skins.)*
 
 ## Téléchargements directs (1 clic)
 
-| Pack | Slot | Complet / Full *(modèle + `MotionEtc` fusionné + portraits)* | Minimal *(modèle seul — Brawl Online)* |
+| Pack | Slot | Complet / Full *(modèle + `MotionEtc` + portraits)* | Minimal *(modèle seul + 3 PNG — Brawl Online)* |
 | :--- | :---: | :---: | :---: |
-| **Pink Stardust** *(Full `v102` / Minimal `v107`)* | `05` (`.276`) | [PinkStardust-Complete-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v102.zip) (`2,46 Mio`) | [PinkStardust-Minimal-v107.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v107.zip) (`631 Ko`, `ZIP_STORED` + 3 PNG BO) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
 | **Event Horizon** *(Full `v36` / Minimal `v40`, `*_EH`)* | `04` (`.275`) | [EventHorizon-Complete-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete-v36.zip) (`2,44 Mio`) | [EventHorizon-Minimal-v40.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal-v40.zip) (`714 Ko`, `ZIP_STORED` + 3 PNG BO) · [FitMewtwo04.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/EventHorizon/Minimal/project+/pf/fighter/mewtwo/FitMewtwo04.pac) |
-| **Pack Duo (les 2 ensemble)** | `04` + `05` | [Both-PinkStardust05-v102-EventHorizon04-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/Both-PinkStardust05-v102-EventHorizon04-v36.zip) (`3,07 Mio`) | — |
-| **Patch CSP combiné** *(`.275` + `.276` seuls)* | `04` + `05` | [CSP-Patch-EventHorizon04-PinkStardust05.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/CSP-Patch-EventHorizon04-PinkStardust05.zip) (`76 Ko`) | — |
+| **Pink Stardust** *(Full `v102` / Minimal `v107`, `*_DS`)* | `05` (`.276`) | [PinkStardust-Complete-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v102.zip) (`2,46 Mio`) | [PinkStardust-Minimal-v107.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v107.zip) (`631 Ko`, `ZIP_STORED` + 3 PNG BO) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
+| **Deep Space** *(Full `v1` / Minimal `v1`, `*_DP`)* | `06` (`.277`) | [DeepSpace-Complete-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/DeepSpace-Complete-v1.zip) (`2,45 Mio`) | [DeepSpace-Minimal-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/DeepSpace-Minimal-v1.zip) (`710 Ko`, `ZIP_STORED` + 3 PNG BO) · [FitMewtwo06.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/DeepSpace/Minimal/project+/pf/fighter/mewtwo/FitMewtwo06.pac) |
+| **Pack Trio (les 3 ensemble)** | `04` + `05` + `06` | [All3-EH04-v36-PS05-v102-DP06-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/All3-EH04-v36-PS05-v102-DP06-v1.zip) (`3,69 Mio`) | — |
+| **Patch CSP Trio** *(`.275` + `.276` + `.277` seuls)* | `04` + `05` + `06` | [CSP-Patch-EH04-PS05-DP06.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/CSP-Patch-EH04-PS05-DP06.zip) (`89 Ko`, `17/20` intacts) | — |
 
 ---
 
@@ -70,7 +72,17 @@ Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **C
 - Animations `Fuwafuwa` (`SRT0` + `CLR0` `61f`) et `FuwafuwaEnd` (`CLR0` `14f`) copiées **frame par frame** (`0` diff RGB vs `v33`) sur `Body_EH` / `Head_EH`, avec **réinitialisations propres à `0`** sur les `190` autres animations `CLR0`.
 - Portraits CSS `.275` (`MenSelchrFaceB270.brres`, **`19/20` autres CSP identiques pixel-à-pixel** dont `.276` vanilla) et HUD `InfFace1355.brres` (`48×56` `CI8`).
 
-*(Note : le `FitMewtwoMotionEtc.pac` fusionné pèse **`3 642 592 o`**, soit `+22 272 o` vs `v119` (`3 620 320 o` testé en jeu) — toujours `~308 Ko` sous le plafond de crash observé à `3 950 432 o`.)*
+---
+
+### Détails — **Deep Space** (`v1` Full & Minimal, slot `06`, `*_DP`)
+- Dérivé d'**Event Horizon** sur le **slot `06`** (`FitMewtwo06.pac` : **`689 069 o`** en Minimal `v1` / **`699 767 o`** en Full `v1`) avec renommage interne exact `*_EH → *_DP` + arbres Patricia `sec6`/`sec7` reconstruits (`0` reste `_EH` / `_DS`).
+- **Contour noir obsidienne net** : `BrdGlow_DP` (`+0.28`) retiré de `DrawOpa` (`8` entrées) pour une silhouette affûtée, et `BrdAmber_DP` (`+0.135`) / `BrdCore_DP` (`+0.068`) réglés en **`#000000` opaque (`A=255`)** avec `Cull_Outside`.
+- Animations `Fuwafuwa` / `FuwafuwaEnd` dupliquées à l'identique (`0` diff RGB vs `*_EH`) sur `Body_DP` / `Head_DP` + `190` resets propres dans **`FitMewtwoMotionEtc.pac` fusionné 3 skins (`3 663 072 o`, `LOST = 0`)** — `~287 Ko` sous le plafond de crash observé à `3 950 432 o`.
+- Portraits CSS `.277` détachés du buffer partagé `.277/.278` (**`19/20` intacts** en solo, **`17/20` intacts** en patch trio `.275+.276+.277`), HUD `InfFace1357.brres` (`48×56` `CI8`) et 3 PNG BO (`csp.png` / `bp.png` / `stc.png` avec bordure noire nette).
+
+| Portraits **Deep Space** (slot `06`, `.277` / `InfFace1357`) |
+| :---: |
+| ![Portraits Deep Space](assets/previews/deepspace_portraits_preview.png) |
 
 ---
 
@@ -96,9 +108,18 @@ dist/
 │       ├── fighter/mewtwo/FitMewtwoMotionEtc.pac                 (3 642 592 o, fusionné *_DS + *_EH, LOST=0)
 │       ├── info/portrite/InfFace1355.brres                       (3 584 o, v35)
 │       └── menu/common/char_bust_tex/MenSelchrFaceB270.brres     (239 872 o, .275 seul, 19/20 intacts)
-├── Both/project+/pf/                                             (tout-en-un : slots 04 + 05 + MotionEtc fusionné + CSP .275/.276)
-└── CSP-Patch-Both/project+/pf/menu/common/char_bust_tex/
-    └── MenSelchrFaceB270.brres                                   (239 872 o, .275 + .276, 18/20 intacts)
+├── DeepSpace/
+│   ├── Minimal/
+│   │   ├── project+/pf/fighter/mewtwo/FitMewtwo06.pac            (689 069 o, v1 Brawl Online *_DP)
+│   │   └── csp.png / bp.png / stc.png                            (128×160 / 48×56 / 32×32 BO bordure noire)
+│   └── Complete/project+/pf/
+│       ├── fighter/mewtwo/FitMewtwo06.pac                        (699 767 o, v1 Full *_DP)
+│       ├── fighter/mewtwo/FitMewtwoMotionEtc.pac                 (3 663 072 o, fusionné 3 skins *_DS+*_EH+*_DP, LOST=0)
+│       ├── info/portrite/InfFace1357.brres                       (3 584 o, bordure noire CI8)
+│       └── menu/common/char_bust_tex/MenSelchrFaceB270.brres     (280 960 o, .277 seul, 19/20 intacts)
+├── All3/project+/pf/                                             (tout-en-un : slots 04 + 05 + 06 + MotionEtc 3 skins + CSP .275/.276/.277)
+└── CSP-Patch-All3/project+/pf/menu/common/char_bust_tex/
+    └── MenSelchrFaceB270.brres                                   (280 960 o, .275 + .276 + .277, 17/20 intacts)
 ```
 
 *(Les fichiers originaux du jeu — `FitMewtwo00..03.pac`, `FitMewtwo.pac`, sauvegardes, `sd.raw` — sont exclus du dépôt.)*
@@ -130,15 +151,16 @@ dist/
 2. Sauvegarde tes fichiers originaux (`FitMewtwo04.pac`, `FitMewtwo05.pac`, `FitMewtwoMotionEtc.pac`, `MenSelchrFaceB270.brres`, `InfFace1355.brres`, `InfFace1356.brres`).
 3. Avec **ImDisk** (et optionnellement **7-Zip** pour vérifier) :
    ```powershell
-   # Les deux skins ensemble (slots 04 + 05 + MotionEtc fusionné + CSP .275/.276)
-   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin Both
+   # Les trois skins ensemble (slots 04 + 05 + 06 + MotionEtc 3 skins + CSP .275/.276/.277)
+   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin All3
 
    # Ou séparément (-Variant Minimal pour importateur Brawl Online / modèle seul)
-   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin PinkStardust -Variant Complete
    .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin EventHorizon -Variant Complete
+   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin PinkStardust -Variant Complete
+   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin DeepSpace -Variant Complete
 
-   # Patch CSP seul après installation séparée des deux packs Complete
-   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin CSPPatch
+   # Patch CSP seul (.275 + .276 + .277)
+   .\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin CSPPatchAll3
    ```
 
 ---
@@ -174,6 +196,7 @@ dist/
 | `patch_model_v100.py` | Patch binaire GX Display List (`TM0/1/2 = PosMtx`) + rampes `Clr0` par coin. |
 | `verify_model_v100_gx.py` | Vérifie les registres BP GX (`Shader 1`/`Shader 9`), `KColor2/3=0`, et `numEntries=101`. |
 | `build_motionetc_v119.ps1` | Construit `FitMewtwoMotionEtc.pac` (`v119`, `EntryTarget` trié, `LOST=0`). |
-| `install_to_sdraw.ps1` | Flash sécurisé dans `sd.raw` (`PinkStardust`, `EventHorizon`, `Both`, `CSPPatch`). |
+| `build_deepspace.py` | Construit **Deep Space** (`slot 06`, `*_DP`) depuis Event Horizon (`*_EH → *_DP`, `BrdGlow` retiré, contour noir `#000000` `A=255`). |
+| `install_to_sdraw.ps1` | Flash sécurisé dans `sd.raw` (`EventHorizon`, `PinkStardust`, `DeepSpace`, `All3`, `CSPPatchAll3`). |
 
 *(Voir [docs/ITERATIONS.md](docs/ITERATIONS.md) pour le journal complet `v1 → v100` / `v119` et tous les pièges Wii GX / BrawlLib.)*

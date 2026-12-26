@@ -1,15 +1,15 @@
 param(
     [Parameter(Mandatory=$true)][string]$SdRawPath,
-    [ValidateSet('PinkStardust','EventHorizon','Both','CSPPatch')][string]$Skin = 'PinkStardust',
+    [ValidateSet('EventHorizon','PinkStardust','DeepSpace','All3','CSPPatchAll3')][string]$Skin = 'All3',
     [ValidateSet('Complete','Minimal')][string]$Variant = 'Complete',
     [string]$DriveLetter = 'Z'
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-if ($Skin -eq 'Both') {
-    $distRoot = Join-Path $repoRoot 'dist\Both\project+'
-} elseif ($Skin -eq 'CSPPatch') {
-    $distRoot = Join-Path $repoRoot 'dist\CSP-Patch-Both\project+'
+if ($Skin -eq 'All3') {
+    $distRoot = Join-Path $repoRoot 'dist\All3\project+'
+} elseif ($Skin -eq 'CSPPatchAll3') {
+    $distRoot = Join-Path $repoRoot 'dist\CSP-Patch-All3\project+'
 } else {
     $distRoot = Join-Path $repoRoot "dist\$Skin\$Variant\project+"
 }
@@ -41,8 +41,10 @@ if (Get-Command 7z -ErrorAction SilentlyContinue) {
     7z l $SdRawPath `
         'project+\pf\fighter\mewtwo\FitMewtwo04.pac' `
         'project+\pf\fighter\mewtwo\FitMewtwo05.pac' `
+        'project+\pf\fighter\mewtwo\FitMewtwo06.pac' `
         'project+\pf\fighter\mewtwo\FitMewtwoMotionEtc.pac' `
         'project+\pf\menu\common\char_bust_tex\MenSelchrFaceB270.brres' `
         'project+\pf\info\portrite\InfFace1355.brres' `
-        'project+\pf\info\portrite\InfFace1356.brres'
+        'project+\pf\info\portrite\InfFace1356.brres' `
+        'project+\pf\info\portrite\InfFace1357.brres'
 }
