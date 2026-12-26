@@ -46,7 +46,7 @@ Three **co-installable** cosmic skins for **Project+FR** and **Brawl Online** â€
 
 | **Event Horizon** (`04`, `*_EH`) | **Pink Stardust** (`05`, `*_DS`) | **Deep Space** (`06`, `*_DP`) |
 | :---: | :---: | :---: |
-| ![Event Horizon portraits](assets/previews/event-horizon/portraits_event_horizon_preview.png) | ![Pink Stardust portraits](assets/previews/pink-stardust/portraits_v83_preview.png) | ![Deep Space portraits](assets/previews/deep-space/deepspace_portraits_preview.png) |
+| ![Event Horizon portraits](assets/previews/event-horizon/portraits_current.png) | ![Pink Stardust portraits](assets/previews/pink-stardust/portraits_current.png) | ![Deep Space portraits](assets/previews/deep-space/portraits_current.png) |
 | **Amber-gold Gargantua** rim (`#FF862A` â†’ `#FFE098` in Minimal `v40`), rich cross-free nebula, `v33` hover twinkle stars. | Sparse **`v104-A`** nebula (`46` stars, deep black void), translucent wine-crimson ears & tail bulb, cobalt eyes, **dynamic animations** in Full. | Derived from Event Horizon with a crisp **jet-black `#000000` ink rim** (`2` shells, `BrdGlow_DP` stripped) and matching black-rimmed portraits. |
 
 ---
