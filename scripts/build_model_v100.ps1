@@ -362,7 +362,7 @@ function New-GwLitRimPair($name, $insertIdx, $c0, $c1, $c2, $blend, $dstFactor) 
     $m = New-Object BrawlLib.SSBB.ResourceNodes.MDL0MaterialNode
     $m.Name = $name; $mats.InsertChild($m, $true, $insertIdx)
     $m.ShaderNode = $sh7; $m.XLUMaterial = $false
-    $m.CullMode = [BrawlLib.SSBB.Types.CullMode]::Cull_Inside
+    $m.CullMode = [BrawlLib.SSBB.Types.CullMode]::Cull_Outside
     $m.EnableDepthTest = $true; $m.EnableDepthUpdate = $false
     $m.DepthFunction = [BrawlLib.Wii.Graphics.GXCompare]::LessOrEqual
     $m.EnableBlend = $blend
@@ -383,7 +383,7 @@ function New-GwLitRimPair($name, $insertIdx, $c0, $c1, $c2, $blend, $dstFactor) 
     $em = New-Object BrawlLib.SSBB.ResourceNodes.MDL0MaterialNode
     $em.Name = "${name}_ExtMtl"; $mats.AddChild($em)
     $em.ShaderNode = $sh7; $em.XLUMaterial = $false
-    $em.CullMode = [BrawlLib.SSBB.Types.CullMode]::Cull_Inside
+    $em.CullMode = [BrawlLib.SSBB.Types.CullMode]::Cull_Outside
     $em.EnableDepthTest = $true; $em.EnableDepthUpdate = $false
     $em.Color0 = $c0; $em.Color1 = $c1; $em.Color2 = $c2
     $em.LightSetIndex = [sbyte]-1; $em.FogIndex = [sbyte]-1

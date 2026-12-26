@@ -10,9 +10,9 @@ Collection de **2 skins cosmétiques 100 % co-installables côte à côte**, san
 
 | Pack | Slot | Complet / Full *(modèle + `MotionEtc` fusionné + portraits)* | Minimal *(modèle seul — Brawl Online)* |
 | :--- | :---: | :---: | :---: |
-| **Pink Stardust** *(finale `v101`/`v119`/`v83`)* | `05` (`.276`) | [PinkStardust-Complete.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete.zip) (`2,46 Mio`) | [PinkStardust-Minimal.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal.zip) (`606 Ko`, `ZIP_STORED`) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
-| **Event Horizon** *(classique `v34`/`v33`/`v35`, `*_EH`)* | `04` (`.275`) | [EventHorizon-Complete.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete.zip) (`2,44 Mio`) | [EventHorizon-Minimal.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal.zip) (`610 Ko`) |
-| **Pack Duo (les 2 ensemble)** | `04` + `05` | [Both-PinkStardust05-EventHorizon04.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/Both-PinkStardust05-EventHorizon04.zip) (`3,07 Mio`) | — |
+| **Pink Stardust** *(finale `v102`/`v119`/`v83`)* | `05` (`.276`) | [PinkStardust-Complete-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v102.zip) (`2,46 Mio`) | [PinkStardust-Minimal-v102.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v102.zip) (`606 Ko`, `ZIP_STORED`) · [FitMewtwo05.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/PinkStardust/Minimal/project+/pf/fighter/mewtwo/FitMewtwo05.pac) |
+| **Event Horizon** *(classique `v36`/`v33`/`v35`, `*_EH`)* | `04` (`.275`) | [EventHorizon-Complete-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete-v36.zip) (`2,44 Mio`) | [EventHorizon-Minimal-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal-v36.zip) (`684 Ko`, `ZIP_STORED`) · [FitMewtwo04.pac](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/EventHorizon/Minimal/project+/pf/fighter/mewtwo/FitMewtwo04.pac) |
+| **Pack Duo (les 2 ensemble)** | `04` + `05` | [Both-PinkStardust05-v102-EventHorizon04-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/Both-PinkStardust05-v102-EventHorizon04-v36.zip) (`3,07 Mio`) | — |
 | **Patch CSP combiné** *(`.275` + `.276` seuls)* | `04` + `05` | [CSP-Patch-EventHorizon04-PinkStardust05.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/CSP-Patch-EventHorizon04-PinkStardust05.zip) (`76 Ko`) | — |
 
 ---
@@ -25,11 +25,11 @@ L'importateur automatique de **Brawl Online** n'importe que `Fit[Char][XX].pac` 
 | :--- | :---: | :---: |
 | **Fichiers requis** | `FitMewtwo05.pac` seul (`0` fichier partagé) | `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` + CSP/HUD |
 | **Importateur auto Brawl Online** | ✅ **Compatible 100 %** | ⚠️ Modèle seul importé (animations `MotionEtc` ignorées) |
-| **Taille `FitMewtwo05.pac` (LZ11 / brut)** | **`619 498 o` / `1 331 872 o`** *(−17 %)* | `745 622 o` / `1 555 104 o` |
-| **Taille ZIP** | **`620 502 o`** *(`ZIP_STORED` + `README.txt`)* | `2 578 150 o` |
+| **Taille `FitMewtwo05.pac` (LZ11 / brut)** | **`619 504 o` / `1 331 872 o`** *(−17 %)* | `745 627 o` / `1 555 104 o` |
+| **Taille ZIP** | **`620 088 o`** *(`ZIP_STORED` + `README.txt`)* | `2 578 257 o` |
 | **Nébuleuse FoD sans couture (`fod_nebula_v101`)** | ✅ `RGB565`, wrap périodique | ✅ `RGB565`, wrap périodique |
 | **Oreilles & bulbe vin-crimson translucides** | ✅ (`alpha ≤ 104/255`) | ✅ (`alpha ≤ 104/255`) |
-| **Contour externe réactif à la lumière (`LS=20`)** | ✅ `3` shells (`BrdGlow/Amber/Core`) | ✅ `3` shells (`BrdGlow/Amber/Core`) |
+| **Contour externe réactif à la lumière (`LS=20`)** | ✅ `3` shells (`Cull_Outside` inverted hull) | ✅ `3` shells (`Cull_Outside` inverted hull) |
 | **Yeux iris cobalt (*Mewtwo Strikes Back*)** | ✅ **Allumés en permanence** (halo discret `118,134,178`) | ✅ **Dynamiques** (éteints au repos & `AppealHi`, forts sur hover/attaques) |
 | **Coques additives `Shader 9` (mains/pied/queue/oreilles/doigts)** | ❌ Retirées (`22` mats, `30` objs — zéro poids mort) | ✅ **`6` coques** (`34` mats, `36` objs, rampe continue `101` entrées) |
 | **Intensification / réactivité dynamique** | ⚠️ **ColAnim natifs P+** uniquement : `K0` doux sur corps/étoiles (`×2 max`, avant oreilles/bulbe) + `K1` doux pointes (`≤ +0,41`) + étoiles `NAir` | ✅ **`58+` animations chorégraphiées** (`K3` immunisé aux `ColAnim`, hover, smashs, taunts, aerials, Neutral/Side/Down B, throws, pummel) |
@@ -65,7 +65,7 @@ Skin cosmétique **100 % isolé au slot 5 (`FitMewtwo05.pac`)**, inspiré de **C
 ---
 
 ### Détails — **Event Horizon** (`v34` / `v33`, portraits `v35`, slot `04`, `*_EH`)
-- Déplacé sur le **slot `04`** (`FitMewtwo04.pac`, `699 870 o` LZ11) avec renommage interne exact de longueur constante des 10 chaînes `*_DS → *_EH` + reconstruction vérifiée des arbres Patricia `ResDic` (`sec6` matériaux & `sec7` shaders) — **seulement `40` octets modifiés sur `1 450 912 o` décompressés, zéro changement GX/shader/vertex**.
+- Déplacé sur le **slot `04`** (`FitMewtwo04.pac`, `699 875 o` LZ11) avec renommage interne exact de longueur constante des 10 chaînes `*_DS → *_EH` + reconstruction vérifiée des arbres Patricia `ResDic` (`sec6` matériaux & `sec7` shaders) + **`Cull_Outside` (`v36`) sur les 3 shells `Brd*_EH`** (corrige les miniatures CSP blanches dans Brawl Online).
 - Animations `Fuwafuwa` (`SRT0` + `CLR0` `61f`) et `FuwafuwaEnd` (`CLR0` `14f`) copiées **frame par frame** (`0` diff RGB vs `v33`) sur `Body_EH` / `Head_EH`, avec **réinitialisations propres à `0`** sur les `190` autres animations `CLR0`.
 - Portraits CSS `.275` (`MenSelchrFaceB270.brres`, **`19/20` autres CSP identiques pixel-à-pixel** dont `.276` vanilla) et HUD `InfFace1355.brres` (`48×56` `CI8`).
 
