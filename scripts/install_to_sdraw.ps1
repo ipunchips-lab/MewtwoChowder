@@ -1,11 +1,18 @@
 param(
     [Parameter(Mandatory=$true)][string]$SdRawPath,
-    [ValidateSet('PinkStardust','EventHorizon')][string]$Skin = 'PinkStardust',
+    [ValidateSet('PinkStardust','EventHorizon','Both','CSPPatch')][string]$Skin = 'PinkStardust',
     [ValidateSet('Complete','Minimal')][string]$Variant = 'Complete',
     [string]$DriveLetter = 'Z'
 )
 $ErrorActionPreference = 'Stop'
-$distRoot = Join-Path (Split-Path -Parent $PSScriptRoot) "dist\$Skin\$Variant\project+"
+$repoRoot = Split-Path -Parent $PSScriptRoot
+if ($Skin -eq 'Both') {
+    $distRoot = Join-Path $repoRoot 'dist\Both\project+'
+} elseif ($Skin -eq 'CSPPatch') {
+    $distRoot = Join-Path $repoRoot 'dist\CSP-Patch-Both\project+'
+} else {
+    $distRoot = Join-Path $repoRoot "dist\$Skin\$Variant\project+"
+}
 if (-not (Test-Path $distRoot)) { throw "Missing package folder: $distRoot" }
 
 $dol = Get-Process -Name 'Dolphin*' -ErrorAction SilentlyContinue
@@ -31,5 +38,11 @@ try {
     imdisk -D -m $mount
 }
 if (Get-Command 7z -ErrorAction SilentlyContinue) {
-    7z l $SdRawPath 'project+\pf\fighter\mewtwo\FitMewtwo05.pac' 'project+\pf\fighter\mewtwo\FitMewtwoMotionEtc.pac' 'project+\pf\menu\common\char_bust_tex\MenSelchrFaceB270.brres' 'project+\pf\info\portrite\InfFace1356.brres'
+    7z l $SdRawPath `
+        'project+\pf\fighter\mewtwo\FitMewtwo04.pac' `
+        'project+\pf\fighter\mewtwo\FitMewtwo05.pac' `
+        'project+\pf\fighter\mewtwo\FitMewtwoMotionEtc.pac' `
+        'project+\pf\menu\common\char_bust_tex\MenSelchrFaceB270.brres' `
+        'project+\pf\info\portrite\InfFace1355.brres' `
+        'project+\pf\info\portrite\InfFace1356.brres'
 }
