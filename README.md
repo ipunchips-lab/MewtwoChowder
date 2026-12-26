@@ -1,159 +1,159 @@
 # Mewtwo Cosmic Chowder
 
-Trois skins cosmiques **co-installables** pour **Project+FR** et **Brawl Online** — zéro modification de `FitMewtwo.pac`, matériaux isolés (`*_EH`, `*_DS`, `*_DP`) et portraits CSS dédiés.
+Three **co-installable** cosmic skins for **Project+FR** and **Brawl Online** — zero edits to `FitMewtwo.pac`, fully isolated materials (`*_EH`, `*_DS`, `*_DP`), and dedicated CSS/HUD/stock portraits.
 
-![Aperçu des 3 skins Event Horizon, Pink Stardust et Deep Space](assets/previews/trio_showcase.png)
+![Preview of Event Horizon, Pink Stardust, and Deep Space](assets/previews/trio_showcase.png)
 
 ---
 
-## Téléchargements directs
+## Direct Downloads
 
-| Skin | Slot | Complete / Full *(modèle + animations + portraits)* | Minimal *(modèle seul + 3 PNG — Brawl Online)* |
+| Skin | Slot | Complete / Full *(model + animations + portraits)* | Minimal *(model only + 3 PNGs — Brawl Online)* |
 | :--- | :---: | :---: | :---: |
-| **Event Horizon** *(ambre-or)* | `04` (`.275`) | [EventHorizon-Complete-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete-v36.zip) (`2,45 Mio`) | [EventHorizon-Minimal-v40.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal-v40.zip) (`714 Ko`) |
-| **Pink Stardust** *(rose, `v104-A`)* | `05` (`.276`) | [PinkStardust-Complete-v104.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v104.zip) (`2,45 Mio`) | [PinkStardust-Minimal-v107.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v107.zip) (`631 Ko`) |
-| **Deep Space** *(contour noir)* | `06` (`.277`) | [DeepSpace-Complete-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/DeepSpace-Complete-v1.zip) (`2,44 Mio`) | [DeepSpace-Minimal-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/DeepSpace-Minimal-v1.zip) (`710 Ko`) |
-| **Pack Trio** *(les 3 ensemble)* | `04 + 05 + 06` | [All3-EH04-v36-PS05-v104-DP06-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/All3-EH04-v36-PS05-v104-DP06-v1.zip) (`3,66 Mio`) | — |
-| **Patch CSP Trio** *(`.275/.276/.277` seuls)* | `04 + 05 + 06` | [CSP-Patch-EH04-PS05-DP06.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/CSP-Patch-EH04-PS05-DP06.zip) (`89 Ko`) | — |
+| **Event Horizon** *(amber-gold)* | `04` (`.275`) | [EventHorizon-Complete-v36.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Complete-v36.zip) (`2.45 MiB`) | [EventHorizon-Minimal-v40.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/EventHorizon-Minimal-v40.zip) (`714 KiB`) |
+| **Pink Stardust** *(pink, `v104-A`)* | `05` (`.276`) | [PinkStardust-Complete-v104.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Complete-v104.zip) (`2.45 MiB`) | [PinkStardust-Minimal-v107.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/PinkStardust-Minimal-v107.zip) (`631 KiB`) |
+| **Deep Space** *(black rim)* | `06` (`.277`) | [DeepSpace-Complete-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/DeepSpace-Complete-v1.zip) (`2.44 MiB`) | [DeepSpace-Minimal-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/DeepSpace-Minimal-v1.zip) (`710 KiB`) |
+| **Trio Pack** *(all 3 together)* | `04 + 05 + 06` | [All3-EH04-v36-PS05-v104-DP06-v1.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/All3-EH04-v36-PS05-v104-DP06-v1.zip) (`3.66 MiB`) | — |
+| **Trio CSP Patch** *(`.275/.276/.277` only)* | `04 + 05 + 06` | [CSP-Patch-EH04-PS05-DP06.zip](https://github.com/ipunchips-lab/MewtwoChowder/raw/main/dist/downloads/CSP-Patch-EH04-PS05-DP06.zip) (`89 KiB`) | — |
 
-> **Quel pack choisir ?**
-> - **Brawl Online (importateur auto)** : prends **`Minimal`** (les 3 PNG `csp.png` / `bp.png` / `stc.png` sont inclus et `ZIP_STORED` passe Defender sans alerte).
-> - **Project+FR / Dolphin / `sd.raw`** : prends **`All3`** pour installer les 3 skins d'un coup avec le `FitMewtwoMotionEtc.pac` fusionné (`3 663 072 o`, stable, `0` freeze).
+> **Which pack should I grab?**
+> - **Brawl Online auto-importer**: grab **`Minimal`** (includes `csp.png` / `bp.png` / `stc.png`, packed `ZIP_STORED` so Windows Defender stays clean).
+> - **Project+FR / Dolphin / `sd.raw`**: grab **`All3`** to install all 3 skins at once with the merged `FitMewtwoMotionEtc.pac` (`3,663,072 B`, stable, `0` freezes).
 
 ---
 
-## Les 3 skins en un coup d'œil
+## The 3 Skins at a Glance
 
 | **Event Horizon** (`04`, `*_EH`) | **Pink Stardust** (`05`, `*_DS`) | **Deep Space** (`06`, `*_DP`) |
 | :---: | :---: | :---: |
 | ![Event Horizon portraits](assets/previews/event-horizon/portraits_event_horizon_preview.png) | ![Pink Stardust portraits](assets/previews/pink-stardust/portraits_v83_preview.png) | ![Deep Space portraits](assets/previews/deep-space/deepspace_portraits_preview.png) |
-| Contour **ambre-or Gargantua** (`#FF862A` → `#FFE098` en Minimal `v40`), nébuleuse riche sans croix, étoiles hover `v33`. | Nébuleuse épurée **`v104-A`** (`46` étoiles, vide noir profond), oreilles & bulbe vin-crimson translucides, iris cobalt, **animations dynamiques** en Full. | Dérivé d'Event Horizon à **contour noir obsidienne `#000000`** net (`2` coques, `BrdGlow_DP` retiré), portraits noirs assortis. |
+| **Amber-gold Gargantua** rim (`#FF862A` → `#FFE098` in Minimal `v40`), rich cross-free nebula, `v33` hover twinkle stars. | Sparse **`v104-A`** nebula (`46` stars, deep black void), translucent wine-crimson ears & tail bulb, cobalt eyes, **dynamic animations** in Full. | Derived from Event Horizon with a crisp **jet-black `#000000` ink rim** (`2` shells, `BrdGlow_DP` stripped) and matching black-rimmed portraits. |
 
 ---
 
 ## Minimal vs Full *(Pink Stardust)*
 
-L'importateur auto de **Brawl Online** ignore `FitMewtwoMotionEtc.pac`. La version **Minimal** est donc autonome (pas besoin de `MotionEtc`).
+Brawl Online's auto-importer ignores `FitMewtwoMotionEtc.pac`. The **Minimal** edition is built to look great **standalone** without `MotionEtc`.
 
-| Critère | **Minimal** (`v107`) | **Full / Complete** (`v104-A`) |
+| Feature | **Minimal** (`v107`) | **Full / Complete** (`v104-A`) |
 | :--- | :---: | :---: |
-| **Usage recommandé** | **Brawl Online** (importateur auto) | **Project+FR / Dolphin / `sd.raw`** |
-| **Fichiers** | `FitMewtwo05.pac` + 3 PNG (`csp`/`bp`/`stc`) | `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` + CSP/HUD |
-| **Taille `.pac` (LZ11 / brut)** | `605 171 o` / `1 292 704 o` | `723 339 o` / `1 572 256 o` |
-| **Nébuleuse & étoiles** | `v106` sans croix (`0` point rouge/vert) | **`v104-A`** épurée (`46` étoiles, `4` glints fins) |
-| **Oreilles & bulbe translucides** | ✅ UV0 pur (zéro ligne sur le front) | ✅ UV0 pur (zéro ligne sur Emissary / BO) |
-| **Yeux cobalt** | Allumés en permanence (halo discret) | Dynamiques (éteints au repos / `AppealHi`) |
-| **Coques d'énergie (mains, pied, queue, oreilles, doigts)** | ❌ | ✅ `6` coques additives |
-| **Assombrissement & animations par coup** | ❌ (ColAnim P+ uniquement) | ✅ `58+` animations (`Hover`, smashs, Neutral/Side/Down B, throws, taunts, miss-tech) |
+| **Recommended for** | **Brawl Online** (auto-importer) | **Project+FR / Dolphin / `sd.raw`** |
+| **Files** | `FitMewtwo05.pac` + 3 PNGs (`csp`/`bp`/`stc`) | `FitMewtwo05.pac` + `FitMewtwoMotionEtc.pac` + CSP/HUD |
+| **`.pac` size (LZ11 / raw)** | `605,171 B` / `1,292,704 B` | `723,339 B` / `1,572,256 B` |
+| **Nebula & stars** | `v106` cross-free (`0` red/green dots) | **`v104-A`** sparse (`46` stars, `4` fine glints) |
+| **Translucent ears & tail bulb** | ✅ Pure UV0 (zero forehead line) | ✅ Pure UV0 (zero Emissary / BO seam line) |
+| **Cobalt eyes** | Always on (subtle halo) | Dynamic (off at rest / `AppealHi`) |
+| **Additive flare shells (hands, foot, tail, ears, fingertips)** | ❌ | ✅ `6` additive shells |
+| **Void darkening & per-move animations** | ❌ (native P+ ColAnim only) | ✅ `58+` animations (hover, smashes, Neutral/Side/Down B, throws, taunts, miss-tech) |
 
 ---
 
-## Installation rapide
+## Quick Install
 
-### Brawl Online — versions **Full** *(via `sd.raw`, avec animations dynamiques)*
+### Brawl Online — **Full** editions *(via `sd.raw`, with dynamic animations)*
 
-L'importateur auto de Brawl Online ignore `MotionEtc`. Pour activer les **animations dynamiques complètes**, ferme **Brawl Online / WiiCompiled** puis lance [scripts/install_brawl_online_sd.ps1](scripts/install_brawl_online_sd.ps1) *(ImDisk requis ; sauvegarde auto dans `%APPDATA%\Brawl Online\netplay\User\Wii\backup_mewtwochowder\` + patch sûr des portraits natifs BO & icônes stock si Python/Pillow/numpy sont installés)* :
+Since Brawl Online's importer skips `MotionEtc`, close **Brawl Online / WiiCompiled** and run [scripts/install_brawl_online_sd.ps1](scripts/install_brawl_online_sd.ps1) *(requires ImDisk; automatically backs up originals to `%APPDATA%\Brawl Online\netplay\User\Wii\backup_mewtwochowder\` and safely patches native BO portraits & stock icons if Python + Pillow + numpy are installed)*:
 
 ```powershell
-# Les 3 skins Full (EH slot 04, PS slot 05, DP remplace temporairement slot 03)
+# All 3 Full skins (EH slot 04, PS slot 05, DP temporarily replaces slot 03)
 .\scripts\install_brawl_online_sd.ps1 -Mode All3
 
-# Event Horizon (04) + Pink Stardust (05) uniquement (slot 03 intact)
+# Event Horizon (04) + Pink Stardust (05) only (keeps slot 03 untouched)
 .\scripts\install_brawl_online_sd.ps1 -Mode EH_PS
 
-# Tout restaurer d'origine
+# Restore all original Brawl Online files
 .\scripts\install_brawl_online_sd.ps1 -Mode Restore
 ```
 
 ### Project+FR / Dolphin (`sd.raw`)
 
-1. **Ferme Dolphin** et sauvegarde tes originaux (`FitMewtwo04..06.pac`, `FitMewtwoMotionEtc.pac`, `MenSelchrFaceB270.brres`, `InfFace1355..1357.brres`).
-2. Lance [scripts/install_to_sdraw.ps1](scripts/install_to_sdraw.ps1) (avec **ImDisk** installé) :
+1. **Close Dolphin** and back up your originals (`FitMewtwo04..06.pac`, `FitMewtwoMotionEtc.pac`, `MenSelchrFaceB270.brres`, `InfFace1355..1357.brres`).
+2. Run [scripts/install_to_sdraw.ps1](scripts/install_to_sdraw.ps1) *(requires ImDisk; optional 7-Zip verification)*:
 
 ```powershell
-# Les 3 skins ensemble (recommandé)
-.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin All3
+# All 3 skins together (recommended)
+.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\path\to\sd.raw" -Skin All3
 
-# Ou individuellement (-Variant Complete ou Minimal)
-.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin EventHorizon -Variant Complete
-.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin PinkStardust -Variant Complete
-.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin DeepSpace -Variant Complete
+# Or individually (-Variant Complete or Minimal)
+.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\path\to\sd.raw" -Skin EventHorizon -Variant Complete
+.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\path\to\sd.raw" -Skin PinkStardust -Variant Complete
+.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\path\to\sd.raw" -Skin DeepSpace -Variant Complete
 
-# Patch portraits CSS trio seul (.275 + .276 + .277)
-.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\chemin\vers\sd.raw" -Skin CSPPatchAll3
+# Trio CSS portrait patch only (.275 + .276 + .277)
+.\scripts\install_to_sdraw.ps1 -SdRawPath "C:\path\to\sd.raw" -Skin CSPPatchAll3
 ```
 
 ---
 
-## Détails & documentation technique
+## Details & Technical Reference
 
 <details>
-<summary><b>Galerie Pink Stardust</b> (avant/après nébuleuse <code>v104-A</code>, en jeu, iris cobalt, étoiles <code>v79</code>)</summary>
+<summary><b>Pink Stardust Gallery</b> (<code>v104-A</code> nebula comparison, in-game shots, cobalt iris, <code>v79</code> stars)</summary>
 
-| Nébuleuse `v101` vs **`v104-A`** | En jeu — repos (FoD) | En jeu — hover (FoD) |
+| Nebula `v101` vs **`v104-A`** | In-game — idle (FoD) | In-game — hover (FoD) |
 | :---: | :---: | :---: |
-| ![Comparatif nébuleuse v101 vs v104-A](assets/previews/pink-stardust/nebula_v101_vs_v104_A.png) | ![Mewtwo repos](assets/previews/pink-stardust/v63_ingame_idle.jpg) | ![Mewtwo hover](assets/previews/pink-stardust/v63_ingame_hover.jpg) |
+| ![Nebula v101 vs v104-A](assets/previews/pink-stardust/nebula_v101_vs_v104_A.png) | ![Mewtwo idle](assets/previews/pink-stardust/v63_ingame_idle.jpg) | ![Mewtwo hover](assets/previews/pink-stardust/v63_ingame_hover.jpg) |
 
-| Étoiles scintillantes (`v33` vs `v79`) | Iris cobalt (*Mewtwo Strikes Back*) | Historique cosmique (`v9` → `v62` → `v63`) |
+| Twinkle stars (`v33` vs `v79`) | Cobalt iris (*Mewtwo Strikes Back*) | Cosmos history (`v9` → `v62` → `v63`) |
 | :---: | :---: | :---: |
-| ![Étoiles v33 vs v79](assets/previews/pink-stardust/twinkle_v33_vs_v79.png) | ![Iris cobalt v81](assets/previews/pink-stardust/eye_flare_v81_preview.png) | ![Comparatif cosmique](assets/previews/pink-stardust/v9_v62_v63_cosmos_compare.png) |
+| ![Stars v33 vs v79](assets/previews/pink-stardust/twinkle_v33_vs_v79.png) | ![Cobalt iris v81](assets/previews/pink-stardust/eye_flare_v81_preview.png) | ![Cosmos comparison](assets/previews/pink-stardust/v9_v62_v63_cosmos_compare.png) |
 
 </details>
 
 <details>
-<summary><b>Chorégraphie des animations</b> (<code>FitMewtwoMotionEtc.pac</code> fusionné — <code>3 663 072 o</code>, <code>LOST = 0</code>)</summary>
+<summary><b>Animation Choreography</b> (merged <code>FitMewtwoMotionEtc.pac</code> — <code>3,663,072 B</code>, <code>LOST = 0</code>)</summary>
 
-| Skin | Catégorie | Animations | Effets |
+| Skin | Category | Animations | Effects |
 | :--- | :--- | :--- | :--- |
-| **Event Horizon** (`*_EH`) | Hover | `Fuwafuwa` (`61f`), `FuwafuwaEnd` (`14f`) | Étoiles scintillantes `v33` + `190` resets propres à `0` |
-| **Deep Space** (`*_DP`) | Hover | `Fuwafuwa` (`61f`), `FuwafuwaEnd` (`14f`) | Étoiles scintillantes dupliquées + `190` resets propres à `0` |
-| **Pink Stardust** (`*_DS`) | Hover | `Fuwafuwa` (`61f`), `FuwafuwaEnd` (`14f`) | Étoiles `v79` + boost `K3` vin-crimson + yeux cobalt |
-| **Pink Stardust** (`*_DS`) | Smashs & Up B | `AttackS4/Lw4/Hi4*`, `Special(Air)Hi*` | Boost corps `K3` + yeux cobalt |
-| **Pink Stardust** (`*_DS`) | Entrée & Victoires | `EntryR`, `Win1/2/3`, `Win1/2/3Wait` | Boost + étoiles (lueur sereine `0,55×` sur `Win*Wait`) |
-| **Pink Stardust** (`*_DS`) | Taunts | `AppealHi`, `AppealLw` | Up Taunt : respiration sombre `K2` (yeux fermés) · Down Taunt : étoiles agitées + boost `K3` |
-| **Pink Stardust** (`*_DS`) | Neutral B | `Special(Air)N*` | `Start` clair + étoiles · `Hold`/`Max` assombrissement abyssal `K2` + bouts de doigts (`FingFlare_DS`) |
-| **Pink Stardust** (`*_DS`) | Side B & Down B | `Special(Air)S*`, `Special(Air)Lw` | Side B : `RHandFlare_DS` + yeux · Down B : `EarsFlare_DS` adouci + yeux |
-| **Pink Stardust** (`*_DS`) | Aerials, Tilts, Jab, Dash | `AttackAir*`, `AttackS3/Lw3/Hi3`, `Attack11/100*`, `AttackDash` | Coque ciblée selon le membre (`LHand`, `RHand`, `RFoot`, `Tail`, `Ears`) |
-| **Pink Stardust** (`*_DS`) | Grab & Throws | `CatchAttack`, `ThrowF/B/Hi/Lw` | Pummel (yeux + main), F/Bthrow (yeux + oreilles + main), Uthrow (oreilles + boost), Dthrow (queue à l'impact) |
-| **Pink Stardust** (`*_DS`) | Miss-tech au sol | `DownBound/Wait/Damage*` | Respiration sombre `K2` — oreilles & bulbe restent lumineux |
+| **Event Horizon** (`*_EH`) | Hover | `Fuwafuwa` (`61f`), `FuwafuwaEnd` (`14f`) | `v33` twinkle stars + `190` clean resets to `0` |
+| **Deep Space** (`*_DP`) | Hover | `Fuwafuwa` (`61f`), `FuwafuwaEnd` (`14f`) | Cloned twinkle stars + `190` clean resets to `0` |
+| **Pink Stardust** (`*_DS`) | Hover | `Fuwafuwa` (`61f`), `FuwafuwaEnd` (`14f`) | `v79` stars + wine-crimson `K3` boost + cobalt eyes |
+| **Pink Stardust** (`*_DS`) | Smashes & Up B | `AttackS4/Lw4/Hi4*`, `Special(Air)Hi*` | Body `K3` boost + cobalt eyes |
+| **Pink Stardust** (`*_DS`) | Entry & Victories | `EntryR`, `Win1/2/3`, `Win1/2/3Wait` | Boost + stars (`0.55×` calm glow on `Win*Wait`) |
+| **Pink Stardust** (`*_DS`) | Taunts | `AppealHi`, `AppealLw` | Up Taunt: `K2` void breathing (eyes off) · Down Taunt: lively stars + `K3` boost |
+| **Pink Stardust** (`*_DS`) | Neutral B | `Special(Air)N*` | `Start` bright + stars · `Hold`/`Max` abyssal `K2` darkening + fingertip glow (`FingFlare_DS`) |
+| **Pink Stardust** (`*_DS`) | Side B & Down B | `Special(Air)S*`, `Special(Air)Lw` | Side B: `RHandFlare_DS` + eyes · Down B: softened `EarsFlare_DS` + eyes |
+| **Pink Stardust** (`*_DS`) | Aerials, Tilts, Jab, Dash | `AttackAir*`, `AttackS3/Lw3/Hi3`, `Attack11/100*`, `AttackDash` | Limb-matched additive shell (`LHand`, `RHand`, `RFoot`, `Tail`, `Ears`) |
+| **Pink Stardust** (`*_DS`) | Grab & Throws | `CatchAttack`, `ThrowF/B/Hi/Lw` | Pummel (eyes + hand), F/Bthrow (eyes + ears + hand), Uthrow (ears + boost), Dthrow (tail bulb on impact) |
+| **Pink Stardust** (`*_DS`) | Missed tech on ground | `DownBound/Wait/Damage*` | `K2` breathing pulse — ears & tail bulb stay lit |
 
-*(Note de stabilité : tous les packs Complete et All3 embarquent la version stable `FitMewtwoMotionEtc.pac` à `3 663 072 o`, validée sans crash ni freeze sur 12 spawns `Color[5]` d'affilée sous Emissary/Brawl Online. La synchronisation séparée `Tail_DS` dans `MotionEtc` est en cours de test allégé.)*
+*(Stability note: all Complete and All3 packs ship the stable `3,663,072 B` `FitMewtwoMotionEtc.pac`, verified crash- and freeze-free across 12 consecutive `Color[5]` spawns on Emissary / Brawl Online. Separate `Tail_DS` animation sync is being tested in a slimmed build before release.)*
 
 </details>
 
 <details>
-<summary><b>Architecture Wii GX / NW4R, correctifs & structure du dépôt</b></summary>
+<summary><b>Wii GX / NW4R Architecture, Fixes & Repository Layout</b></summary>
 
-### Correctifs majeurs intégrés
-- **En-têtes NW4R `TEX0`/`PLT0` (`0x0C` vs `0x08`)** : `version` (`0x08 = 1`) préservé et `bresOffset` écrit à `0x0C` dans tous les `MenSelchrFaceB270.brres` (`40/40` entrées valides, `19/20` CSP intacts en solo, `17/20` en trio).
-- **Ligne pointillée sur le front (Brawl Online / Emissary)** : `Stage 6` passé en UV0 pur (`0x088FF0`, zéro `RASA`/`RASC`) sur **Minimal `v107`** et **Full `v103`/`v104-A`**.
-- **Stabilité `MotionEtc`** : taille maintenue à `3 663 072 o` (les builds à `3 686 624 o` déclenchaient des écritures NULL `0xD4` puis un freeze au 2e match sous Emissary).
+### Key Fixes Included
+- **NW4R `TEX0`/`PLT0` header offsets (`0x0C` vs `0x08`)**: preserves `version` (`0x08 = 1`) and writes signed `bresOffset` at `0x0C` across every `MenSelchrFaceB270.brres` (`40/40` valid entries, `19/20` untouched CSPs in solo packs, `17/20` in trio).
+- **Forehead dotted line (Brawl Online / Emissary)**: `Stage 6` switched to pure UV0 (`0x088FF0`, zero `RASA`/`RASC`) on both **Minimal `v107`** and **Full `v103`/`v104-A`**.
+- **`MotionEtc` stability**: kept at `3,663,072 B` (a `3,686,624 B` build triggered null writes at `0xD4` and a second-match hang under Emissary).
 
-### Pipelines shaders
-- **Full `v104-A` (`Shader 1`, `10` stages)** : `Stage1` nébuleuse `fod_nebula_v104_A_256.png` (`RGB565`) → `Stages 2–4` étoiles `v79` (`Color1/0/2`) → `Stage5` assombrissement `KColor2` (`0xCF0E0`) → `Stages 6–7` glow UV0 pur (`0x088FF0`/`0x08FFF0`) → `Stages 8–9` boost `(1 + KColor3)²` (`0x8F0E0`).
-- **Minimal `v107` (`Shader 9`, `4` stages)** : nébuleuse sans croix → `Stage2` boost `KColor0` doux → `Stage3` glow UV0 pur (`ears_glow_uv_v106` / `tail_glow_uv_v106` / `black_8.png`).
+### Shader Pipelines
+- **Full `v104-A` (`Shader 1`, `10` stages)**: `Stage1` `fod_nebula_v104_A_256.png` (`RGB565`) → `Stages 2–4` `v79` stars (`Color1/0/2`) → `Stage5` `KColor2` void darkening (`0xCF0E0`) → `Stages 6–7` pure UV0 glow (`0x088FF0`/`0x08FFF0`) → `Stages 8–9` `(1 + KColor3)²` boost (`0x8F0E0`).
+- **Minimal `v107` (`Shader 9`, `4` stages)**: cross-free nebula → `Stage2` soft `KColor0` boost → `Stage3` pure UV0 glow (`ears_glow_uv_v106` / `tail_glow_uv_v106` / `black_8.png`).
 
-### Organisation du dépôt
+### Repository Layout
 ```text
 assets/
 ├── previews/
-│   ├── trio_showcase.png       (bannière des 3 skins)
-│   ├── event-horizon/          (portraits Event Horizon)
-│   ├── pink-stardust/          (portraits, comparatif v101/v104-A, captures en jeu)
-│   ├── deep-space/             (portraits Deep Space)
-│   └── archive/                (anciennes itérations & démo HTML)
-└── textures/                   (nébuleuses, étoiles, glow UV0, iris, PNG portraits)
+│   ├── trio_showcase.png       (3-skin overview banner)
+│   ├── event-horizon/          (Event Horizon portraits)
+│   ├── pink-stardust/          (portraits, v101/v104-A comparison, in-game shots)
+│   ├── deep-space/             (Deep Space portraits)
+│   └── archive/                (older iterations & HTML demo)
+└── textures/                   (nebulae, stars, UV0 glow, iris, portrait PNGs)
 dist/
 ├── EventHorizon/               (Complete + Minimal)
 ├── PinkStardust/               (Complete v104-A + Minimal v107)
 ├── DeepSpace/                  (Complete + Minimal)
-├── All3/                       (pack tout-en-un slots 04 + 05 + 06)
-├── CSP-Patch-All3/             (MenSelchrFaceB270.brres .275/.276/.277 seul)
-└── downloads/                  (8 archives ZIP prêtes à télécharger)
-docs/ITERATIONS.md              (journal complet v1 → v100+)
-scripts/                        (générateurs Python, builds BrawlLib, install_to_sdraw.ps1)
+├── All3/                       (all-in-one pack for slots 04 + 05 + 06)
+├── CSP-Patch-All3/             (MenSelchrFaceB270.brres .275/.276/.277 only)
+└── downloads/                  (8 ready-to-download ZIP archives)
+docs/ITERATIONS.md              (full v1 -> v104-A / v119 iteration log)
+scripts/                        (Python generators, BrawlLib builders, sd.raw installers)
 ```
 
-*(Les fichiers originaux du jeu — `FitMewtwo00..03.pac`, `FitMewtwo.pac`, sauvegardes, `sd.raw` — sont exclus du dépôt.)*
+*(Original game files — `FitMewtwo00..03.pac`, `FitMewtwo.pac`, backups, `sd.raw` — are excluded from this repository.)*
 
 </details>
