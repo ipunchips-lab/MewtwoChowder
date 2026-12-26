@@ -24,13 +24,17 @@ Three **co-installable** cosmic skins for **Project+FR** and **Brawl Online** �
 
 ## In-Game Screenshots
 
+| **Event Horizon `v36`** *(pose — amber-gold rim)* | **Event Horizon `v36`** *(airborne / Shadow Ball)* |
+| :---: | :---: |
+| ![Event Horizon pose](assets/previews/event-horizon/ingame_pose.jpg) | ![Event Horizon action](assets/previews/event-horizon/ingame_action.jpg) |
+
 | **Pink Stardust `v104-A`** *(idle — sparse void + crimson bulb)* | **Pink Stardust `v104-A`** *(Shadow Ball void effect)* |
 | :---: | :---: |
 | ![Pink Stardust idle](assets/previews/pink-stardust/ingame_idle.jpg) | ![Pink Stardust Shadow Ball](assets/previews/pink-stardust/ingame_shadowball.jpg) |
 
-| **Event Horizon** *(Minimal `v40`, amber-gold rim)* | **Brawl Online 3D Preview** *(`PS Minimal v107` & `EH Minimal v40`)* |
+| **Event Horizon Minimal `v40`** *(Brawl Online)* | **Brawl Online 3D Preview** *(`PS v107` & `EH v40`)* |
 | :---: | :---: |
-| ![Event Horizon in-game](assets/previews/event-horizon/ingame_stadium.jpg) | ![Brawl Online 3D preview](assets/previews/bo_3d_preview_ps_eh.png) |
+| ![Event Horizon Minimal](assets/previews/event-horizon/ingame_stadium.jpg) | ![Brawl Online 3D preview](assets/previews/bo_3d_preview_ps_eh.png) |
 
 *(A fresh **Deep Space** in-game capture can be added next once recorded.)*
 
