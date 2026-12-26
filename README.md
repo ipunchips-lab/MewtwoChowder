@@ -24,11 +24,15 @@ Three **co-installable** cosmic skins for **Project+FR** and **Brawl Online** â€
 
 ## In-Game Screenshots
 
+| **Pink Stardust `v104-A`** *(idle â€” sparse void + crimson bulb)* | **Pink Stardust `v104-A`** *(Shadow Ball void effect)* |
+| :---: | :---: |
+| ![Pink Stardust idle](assets/previews/pink-stardust/ingame_idle.jpg) | ![Pink Stardust Shadow Ball](assets/previews/pink-stardust/ingame_shadowball.jpg) |
+
 | **Event Horizon** *(Minimal `v40`, amber-gold rim)* | **Brawl Online 3D Preview** *(`PS Minimal v107` & `EH Minimal v40`)* |
 | :---: | :---: |
 | ![Event Horizon in-game](assets/previews/event-horizon/ingame_stadium.jpg) | ![Brawl Online 3D preview](assets/previews/bo_3d_preview_ps_eh.png) |
 
-*(Fresh in-game captures for **Pink Stardust `v104-A`** and **Deep Space** will be added next.)*
+*(A fresh **Deep Space** in-game capture can be added next once recorded.)*
 
 ---
 
