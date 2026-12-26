@@ -24,15 +24,15 @@ Three **co-installable** cosmic skins for **Project+FR** and **Brawl Online** �
 
 ## In-Game Screenshots
 
-| **Event Horizon `v36`** *(pose — amber-gold rim)* | **Event Horizon `v36`** *(airborne / Shadow Ball)* |
+| **Event Horizon `v36`** *(pose — amber-gold rim)* | **Event Horizon `v36`** *(airborne)* |
 | :---: | :---: |
 | ![Event Horizon pose](assets/previews/event-horizon/ingame_pose.jpg) | ![Event Horizon action](assets/previews/event-horizon/ingame_action.jpg) |
 
-| **Pink Stardust `v104-A`** *(idle — sparse void + crimson bulb)* | **Pink Stardust `v104-A`** *(Shadow Ball void effect)* |
+| **Pink Stardust `v104-A`** *(idle — sparse void + crimson bulb)* | **Pink Stardust `v104-A`** *(action — void effect)* |
 | :---: | :---: |
-| ![Pink Stardust idle](assets/previews/pink-stardust/ingame_idle.jpg) | ![Pink Stardust Shadow Ball](assets/previews/pink-stardust/ingame_shadowball.jpg) |
+| ![Pink Stardust idle](assets/previews/pink-stardust/ingame_idle.jpg) | ![Pink Stardust action](assets/previews/pink-stardust/ingame_shadowball.jpg) |
 
-| **Deep Space `v1`** *(pose — jet-black rim)* | **Deep Space `v1`** *(airborne / Shadow Ball)* |
+| **Deep Space `v1`** *(pose — jet-black rim)* | **Deep Space `v1`** *(airborne)* |
 | :---: | :---: |
 | ![Deep Space pose](assets/previews/deep-space/ingame_pose.jpg) | ![Deep Space action](assets/previews/deep-space/ingame_action.jpg) |
 
