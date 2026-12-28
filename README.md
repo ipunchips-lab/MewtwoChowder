@@ -70,20 +70,32 @@ Brawl Online's auto-importer ignores `FitMewtwoMotionEtc.pac`. The **Minimal** e
 
 ## Quick Install
 
-### Brawl Online — **Full** editions *(via `sd.raw`, with dynamic animations)*
+### Brawl Online — Choose one
 
-Since Brawl Online's importer skips `MotionEtc`, close **Brawl Online / WiiCompiled** and run [scripts/install_brawl_online_sd.ps1](scripts/install_brawl_online_sd.ps1) *(requires ImDisk; automatically backs up originals to `%APPDATA%\Brawl Online\netplay\User\Wii\backup_mewtwochowder\` and safely patches native BO portraits & stock icons if Python + Pillow + numpy are installed)*:
+#### Option A: **Minimal** *(easiest — 30 seconds, no tools needed)*
+1. Download the **`Minimal`** ZIP you want from the table above.
+2. Import it straight into the **Brawl Online** launcher. Done.
+
+#### Option B: **Full** *(1-click installer — enables dynamic animations)*
+1. Install **[ImDisk Toolkit](https://sourceforge.net/projects/imdisk-toolkit/)** *(once, free — or run `winget install -e --id ImDisk.ImDiskToolkit`)*.
+2. **[Download this repository as ZIP](https://github.com/ipunchips-lab/MewtwoChowder/archive/refs/heads/main.zip)** and extract it anywhere.
+3. **Close Brawl Online / WiiCompiled**, double-click **[Install-BrawlOnline-Full.bat](Install-BrawlOnline-Full.bat)**, and pick:
+   - **`1`** — Install **all 3** Full skins *(EH `04`, PS `05`, Deep Space replaces `03`)*
+   - **`2`** — Install **EH (`04`) + PS (`05`)** only *(keeps slot `03` untouched)*
+   - **`3`** — **Restore** original Brawl Online files anytime
+
+> **Good to know**: originals are backed up automatically on the first run to `%APPDATA%\Brawl Online\netplay\User\Wii\backup_mewtwochowder\`. If **Python** is installed with `pip install pillow numpy`, the installer also updates the native Brawl Online CSS portraits & stock icons without touching Armored Mewtwo (`.277`). *(If ImDisk reports access denied, right-click the `.bat` → **Run as administrator**.)*
+
+<details>
+<summary>Advanced: PowerShell CLI usage (Brawl Online)</summary>
 
 ```powershell
-# All 3 Full skins (EH slot 04, PS slot 05, DP temporarily replaces slot 03)
 .\scripts\install_brawl_online_sd.ps1 -Mode All3
-
-# Event Horizon (04) + Pink Stardust (05) only (keeps slot 03 untouched)
 .\scripts\install_brawl_online_sd.ps1 -Mode EH_PS
-
-# Restore all original Brawl Online files
 .\scripts\install_brawl_online_sd.ps1 -Mode Restore
 ```
+
+</details>
 
 ### Project+FR / Dolphin (`sd.raw`)
 

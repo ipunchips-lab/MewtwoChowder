@@ -30,7 +30,7 @@ if (-not (Test-Path $SdRawPath)) {
     throw "Brawl Online sd.raw not found: $SdRawPath (pass -SdRawPath explicitly)."
 }
 if (-not (Get-Command imdisk -ErrorAction SilentlyContinue)) {
-    throw "ImDisk is required to mount sd.raw. Install ImDisk and re-run this script."
+    throw "ImDisk is required to mount sd.raw. Install ImDisk Toolkit (https://sourceforge.net/projects/imdisk-toolkit/ or 'winget install -e --id ImDisk.ImDiskToolkit') and re-run."
 }
 
 $running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match 'Dolphin|WiiCompiled|Emissary' }
