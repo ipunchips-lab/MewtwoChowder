@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][string]$SdRawPath,
-    [ValidateSet('EventHorizon','PinkStardust','DeepSpace','All3','CSPPatchAll3')][string]$Skin = 'All3',
+    [ValidateSet('EventHorizon','PinkStardust','DeepSpace','RainbowGX','All3','CSPPatchAll3')][string]$Skin = 'All3',
     [ValidateSet('Complete','Minimal')][string]$Variant = 'Complete',
     [string]$DriveLetter = 'Z'
 )
@@ -42,9 +42,11 @@ if (Get-Command 7z -ErrorAction SilentlyContinue) {
         'project+\pf\fighter\mewtwo\FitMewtwo04.pac' `
         'project+\pf\fighter\mewtwo\FitMewtwo05.pac' `
         'project+\pf\fighter\mewtwo\FitMewtwo06.pac' `
+        'project+\pf\fighter\mewtwo\FitMewtwo21.pac' `
         'project+\pf\fighter\mewtwo\FitMewtwoMotionEtc.pac' `
         'project+\pf\menu\common\char_bust_tex\MenSelchrFaceB270.brres' `
         'project+\pf\info\portrite\InfFace1355.brres' `
         'project+\pf\info\portrite\InfFace1356.brres' `
-        'project+\pf\info\portrite\InfFace1357.brres'
+        'project+\pf\info\portrite\InfFace1357.brres' `
+        'project+\pf\info\portrite\InfFace1358.brres'
 }

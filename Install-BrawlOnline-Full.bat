@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-title Mewtwo Cosmic Chowder - Brawl Online FULL Installer
+title Project+ & Brawl Online Custom Skins - Installer (sd.raw)
 
 cd /d "%~dp0"
 set "PS1=%~dp0scripts\install_brawl_online_sd.ps1"
@@ -16,32 +16,41 @@ if not exist "%PS1%" (
 :menu
 cls
 echo ====================================================================
-echo   Mewtwo Cosmic Chowder - Brawl Online FULL Installer (sd.raw)
+echo   Project+ ^& Brawl Online - Custom Skins Installer (sd.raw)
 echo ====================================================================
 echo.
 echo   Before continuing, close Brawl Online / WiiCompiled / Dolphin.
 echo   Original files are backed up automatically on the first run.
 echo.
-echo   [1] Install ALL 3 Full skins
+echo   [1] Install ALL 4 Mewtwo skins (Recommended)
+echo       Rainbow Rare GX (21 + HD), Event Horizon (04),
+echo       Pink Stardust (05), Deep Space (replaces 03)
+echo.
+echo   [2] Install Rainbow Rare GX (21) only
+echo       Standalone + Wii ^& HD portraits (keeps all other slots intact)
+echo.
+echo   [3] Install Cosmic Chowder Trio only
 echo       Event Horizon (04), Pink Stardust (05), Deep Space (replaces 03)
 echo.
-echo   [2] Install Event Horizon (04) + Pink Stardust (05) only
-echo       Keeps slot 03 untouched
+echo   [4] Install Event Horizon (04) + Pink Stardust (05) only
+echo       Keeps slots 03 and 21 untouched
 echo.
-echo   [3] Restore original Brawl Online files
+echo   [5] Restore original Brawl Online files (+ remove HD overrides)
 echo.
 echo   [0] Exit
 echo.
 set "CHOICE="
-set /p "CHOICE=Enter a number (0-3) and press Enter: "
+set /p "CHOICE=Enter a number (0-5) and press Enter: "
 
-if "%CHOICE%"=="1" set "MODE=All3" & goto run
-if "%CHOICE%"=="2" set "MODE=EH_PS" & goto run
-if "%CHOICE%"=="3" set "MODE=Restore" & goto run
+if "%CHOICE%"=="1" set "MODE=All4" & goto run
+if "%CHOICE%"=="2" set "MODE=RainbowGX" & goto run
+if "%CHOICE%"=="3" set "MODE=All3" & goto run
+if "%CHOICE%"=="4" set "MODE=EH_PS" & goto run
+if "%CHOICE%"=="5" set "MODE=Restore" & goto run
 if "%CHOICE%"=="0" exit /b 0
 
 echo.
-echo Invalid choice. Please enter 0, 1, 2, or 3.
+echo Invalid choice. Please enter 0-5.
 timeout /t 2 >nul
 goto menu
 

@@ -1,6 +1,7 @@
-"""Patch Brawl Online's native MenSelchrFaceB270.brres (15 entries) and StockFaceTex.brres
-in-place with Mewtwo Cosmic Chowder portraits/stock icons, strictly preserving NW4R v1 headers
-(0x08 = version=1, 0x0C = signed bresOffset back to 0x0) and isolating sibling textures.
+"""Patch Brawl Online's native MenSelchrFaceB270.brres and StockFaceTex.brres in-place
+with custom Mewtwo portraits/stock icons (Event Horizon .275, Pink Stardust .276,
+Deep Space .274, Rainbow Rare GX .278 / .1358), strictly preserving NW4R v1 headers
+(0x08 = version=1, 0x0C = signed bresOffset back to 0x0) and isolating every sibling texture.
 """
 import argparse
 import struct
@@ -98,54 +99,43 @@ def verify_strict_nw4r(buf: bytes | bytearray, label: str) -> int:
     return count
 
 
-def patch_csp_brres(in_path: Path, out_path: Path, repo_root: Path, include_dp: bool) -> None:
-    bk = bytearray(in_path.read_bytes())
-    groups, entries = parse_groups(bk)
-    tex_grp = groups['Textures(NW4R)']
-    tex_e = entries['Textures(NW4R)']
-    pal_e = entries['Palettes(NW4R)']
-
-    _, t276 = tex_e['MenSelchrFaceB.276']
-    t276_do = struct.unpack_from('>i', bk, t276 + 0x10)[0]
-    orig_pix = bytes(bk[t276 + t276_do : t276 + t276_do + 20480])
-
-    csp_sources = {
-        275: repo_root / 'dist/EventHorizon/Minimal/csp.png',
-        276: repo_root / 'dist/PinkStardust/Minimal/csp.png',
-    }
-    if include_dp:
-        csp_sources[274] = repo_root / 'dist/DeepSpace/Minimal/csp.png'
-
-    encoded = {num: encode_ci8_rgb5a3(p, (128, 160)) for num, p in csp_sources.items()}
-    out = bytearray(bk)
-    for num in range(271, 277):
-        eo, old_abs = tex_e[f'MenSelchrFaceB.{num}']
-        pad = (0x40 - (len(out) % 0x40)) % 0x40
-        new_abs = len(out) + pad
-        hdr = bytearray(bk[old_abs : old_abs + 0x40])
-        bres_abs = old_abs + struct.unpack_from('>i', hdr, 0x0C)[0]
-        str_abs = old_abs + struct.unpack_from('>i', hdr, 0x14)[0]
-        assert struct.unpack_from('>I', hdr, 0x08)[0] == 1 and bres_abs == 0
-        struct.pack_into('>I', hdr, 0x04, 0x5040)
-        struct.pack_into('>i', hdr, 0x0C, bres_abs - new_abs)
-        struct.pack_into('>I', hdr, 0x10, 0x40)
-        struct.pack_into('>i', hdr, 0x14, str_abs - new_abs)
-        pix = encoded[num][0] if num in encoded else orig_pix
-        out += bytearray(pad) + hdr + pix
-        struct.pack_into('>i', out, eo + 12, new_abs - tex_grp)
-
-    for num, (_, pal, pfmt) in encoded.items():
-        _, p_abs = pal_e[f'MenSelchrFaceB.{num}']
-        out[p_abs + 0x18 : p_abs + 0x1C] = pfmt
-        out[p_abs + 0x40 : p_abs + 0x40 + 512] = pal
-
-    struct.pack_into('>I', out, 0x08, len(out))
-    n = verify_strict_nw4r(out, out_path.name)
-    out_path.write_bytes(out)
-    print(f"CSP OK: {out_path.name} ({len(out):,} B, {n}/{n} NW4R valid, slots={sorted(encoded.keys())})")
+def _append_detached_entry(
+    out: bytearray,
+    bk: bytearray,
+    entry_off: int,
+    old_abs: int,
+    grp_off: int,
+    payload: bytes,
+    total_size: int,
+    pfmt: bytes | None = None,
+    ncols: int | None = None,
+) -> None:
+    pad = (0x40 - (len(out) % 0x40)) % 0x40
+    new_abs = len(out) + pad
+    hdr = bytearray(bk[old_abs : old_abs + 0x40])
+    bres_abs = old_abs + struct.unpack_from('>i', hdr, 0x0C)[0]
+    str_abs = old_abs + struct.unpack_from('>i', hdr, 0x14)[0]
+    assert struct.unpack_from('>I', hdr, 0x08)[0] == 1 and bres_abs == 0
+    struct.pack_into('>I', hdr, 0x04, total_size)
+    struct.pack_into('>i', hdr, 0x0C, bres_abs - new_abs)
+    struct.pack_into('>I', hdr, 0x10, 0x40)
+    struct.pack_into('>i', hdr, 0x14, str_abs - new_abs)
+    if pfmt is not None:
+        hdr[0x18 : 0x1C] = pfmt
+    if ncols is not None:
+        struct.pack_into('>H', hdr, 0x1C, ncols)
+    out += bytearray(pad) + hdr + payload
+    struct.pack_into('>i', out, entry_off + 12, new_abs - grp_off)
 
 
-def patch_stock_brres(in_path: Path, out_path: Path, repo_root: Path, include_dp: bool) -> None:
+def patch_csp_brres(
+    in_path: Path,
+    out_path: Path,
+    repo_root: Path,
+    include_dp: bool,
+    include_rgx: bool = False,
+    only_rgx: bool = False,
+) -> None:
     bk = bytearray(in_path.read_bytes())
     groups, entries = parse_groups(bk)
     tex_grp = groups['Textures(NW4R)']
@@ -153,55 +143,100 @@ def patch_stock_brres(in_path: Path, out_path: Path, repo_root: Path, include_dp
     tex_e = entries['Textures(NW4R)']
     pal_e = entries['Palettes(NW4R)']
 
-    _, t1356 = tex_e['InfStc.1356']
-    t1356_do = struct.unpack_from('>i', bk, t1356 + 0x10)[0]
-    orig_pix = bytes(bk[t1356 + t1356_do : t1356 + t1356_do + 1024])
+    csp_sources: dict[int, Path] = {}
+    if not only_rgx:
+        csp_sources[275] = repo_root / 'dist/EventHorizon/Minimal/csp.png'
+        csp_sources[276] = repo_root / 'dist/PinkStardust/Minimal/csp.png'
+        if include_dp:
+            csp_sources[274] = repo_root / 'dist/DeepSpace/Minimal/csp.png'
+    if include_rgx or only_rgx:
+        if 'MenSelchrFaceB.278' in tex_e and 'MenSelchrFaceB.278' in pal_e:
+            csp_sources[278] = repo_root / 'dist/RainbowGX/Minimal/csp.png'
 
-    stc_sources = {
-        1355: repo_root / 'dist/EventHorizon/Minimal/stc.png',
-        1356: repo_root / 'dist/PinkStardust/Minimal/stc.png',
-    }
-    if include_dp:
-        stc_sources[1354] = repo_root / 'dist/DeepSpace/Minimal/stc.png'
+    encoded = {num: encode_ci8_rgb5a3(p, (128, 160)) for num, p in csp_sources.items()}
+    out = bytearray(bk)
+
+    # Detach shared .271..276 group only when modifying slots inside .271..276
+    if any(num in range(271, 277) for num in encoded):
+        _, t276 = tex_e['MenSelchrFaceB.276']
+        t276_do = struct.unpack_from('>i', bk, t276 + 0x10)[0]
+        orig_pix = bytes(bk[t276 + t276_do : t276 + t276_do + 20480])
+        for num in range(271, 277):
+            eo, old_abs = tex_e[f'MenSelchrFaceB.{num}']
+            pix = encoded[num][0] if num in encoded else orig_pix
+            _append_detached_entry(out, bk, eo, old_abs, tex_grp, pix, 0x5040)
+        for num in (274, 275, 276):
+            if num in encoded:
+                _, pal, pfmt = encoded[num]
+                _, p_abs = pal_e[f'MenSelchrFaceB.{num}']
+                out[p_abs + 0x18 : p_abs + 0x1C] = pfmt
+                out[p_abs + 0x40 : p_abs + 0x40 + 512] = pal
+
+    # Surgically append detached standalone TEX0 + PLT0 for .278 (Rainbow Rare GX)
+    if 278 in encoded:
+        pix, pal, pfmt = encoded[278]
+        eo_t, old_t = tex_e['MenSelchrFaceB.278']
+        eo_p, old_p = pal_e['MenSelchrFaceB.278']
+        _append_detached_entry(out, bk, eo_t, old_t, tex_grp, pix, 0x5040)
+        _append_detached_entry(out, bk, eo_p, old_p, pal_grp, pal, 0x240, pfmt=pfmt, ncols=256)
+
+    struct.pack_into('>I', out, 0x08, len(out))
+    n = verify_strict_nw4r(out, out_path.name)
+    out_path.write_bytes(out)
+    print(f"CSP OK: {out_path.name} ({len(out):,} B, {n}/{n} NW4R valid, slots={sorted(encoded.keys())})")
+
+
+def patch_stock_brres(
+    in_path: Path,
+    out_path: Path,
+    repo_root: Path,
+    include_dp: bool,
+    include_rgx: bool = False,
+    only_rgx: bool = False,
+) -> None:
+    bk = bytearray(in_path.read_bytes())
+    groups, entries = parse_groups(bk)
+    tex_grp = groups['Textures(NW4R)']
+    pal_grp = groups['Palettes(NW4R)']
+    tex_e = entries['Textures(NW4R)']
+    pal_e = entries['Palettes(NW4R)']
+
+    stc_sources: dict[int, Path] = {}
+    if not only_rgx:
+        stc_sources[1355] = repo_root / 'dist/EventHorizon/Minimal/stc.png'
+        stc_sources[1356] = repo_root / 'dist/PinkStardust/Minimal/stc.png'
+        if include_dp:
+            stc_sources[1354] = repo_root / 'dist/DeepSpace/Minimal/stc.png'
+    if include_rgx or only_rgx:
+        if 'InfStc.1358' in tex_e and 'InfStc.1358' in pal_e:
+            stc_sources[1358] = repo_root / 'dist/RainbowGX/Minimal/stc.png'
 
     encoded = {num: encode_ci8_rgb5a3(p, (32, 32)) for num, p in stc_sources.items()}
     out = bytearray(bk)
-    for num in range(1351, 1357):
-        nm = f'InfStc.{num}'
-        eo_t, old_t = tex_e[nm]
-        pad = (0x40 - (len(out) % 0x40)) % 0x40
-        new_t = len(out) + pad
-        thdr = bytearray(bk[old_t : old_t + 0x40])
-        bres_abs = old_t + struct.unpack_from('>i', thdr, 0x0C)[0]
-        str_abs = old_t + struct.unpack_from('>i', thdr, 0x14)[0]
-        assert struct.unpack_from('>I', thdr, 0x08)[0] == 1 and bres_abs == 0
-        struct.pack_into('>I', thdr, 0x04, 0x440)
-        struct.pack_into('>i', thdr, 0x0C, bres_abs - new_t)
-        struct.pack_into('>I', thdr, 0x10, 0x40)
-        struct.pack_into('>i', thdr, 0x14, str_abs - new_t)
 
-        if num in encoded:
-            pix, pal, _ = encoded[num]
-            out += bytearray(pad) + thdr + pix
-            struct.pack_into('>i', out, eo_t + 12, new_t - tex_grp)
-            eo_p, old_p = pal_e[nm]
-            ppad = (0x40 - (len(out) % 0x40)) % 0x40
-            new_p = len(out) + ppad
-            phdr = bytearray(bk[old_p : old_p + 0x40])
-            pbres = old_p + struct.unpack_from('>i', phdr, 0x0C)[0]
-            pstr = old_p + struct.unpack_from('>i', phdr, 0x14)[0]
-            assert struct.unpack_from('>I', phdr, 0x08)[0] == 1 and pbres == 0
-            struct.pack_into('>I', phdr, 0x04, 0x240)
-            struct.pack_into('>i', phdr, 0x0C, pbres - new_p)
-            struct.pack_into('>I', phdr, 0x10, 0x40)
-            struct.pack_into('>i', phdr, 0x14, pstr - new_p)
-            struct.pack_into('>I', phdr, 0x18, 2)
-            struct.pack_into('>H', phdr, 0x1C, 256)
-            out += bytearray(ppad) + phdr + pal
-            struct.pack_into('>i', out, eo_p + 12, new_p - pal_grp)
-        else:
-            out += bytearray(pad) + thdr + orig_pix
-            struct.pack_into('>i', out, eo_t + 12, new_t - tex_grp)
+    # Detach shared .1351..1356 group only when modifying slots inside .1351..1356
+    if any(num in range(1351, 1357) for num in encoded):
+        _, t1356 = tex_e['InfStc.1356']
+        t1356_do = struct.unpack_from('>i', bk, t1356 + 0x10)[0]
+        orig_pix = bytes(bk[t1356 + t1356_do : t1356 + t1356_do + 1024])
+        for num in range(1351, 1357):
+            nm = f'InfStc.{num}'
+            eo_t, old_t = tex_e[nm]
+            if num in encoded:
+                pix, pal, pfmt = encoded[num]
+                _append_detached_entry(out, bk, eo_t, old_t, tex_grp, pix, 0x440)
+                eo_p, old_p = pal_e[nm]
+                _append_detached_entry(out, bk, eo_p, old_p, pal_grp, pal, 0x240, pfmt=pfmt, ncols=256)
+            else:
+                _append_detached_entry(out, bk, eo_t, old_t, tex_grp, orig_pix, 0x440)
+
+    # Surgically append detached standalone TEX0 + PLT0 for InfStc.1358 (Rainbow Rare GX)
+    if 1358 in encoded:
+        pix, pal, pfmt = encoded[1358]
+        eo_t, old_t = tex_e['InfStc.1358']
+        eo_p, old_p = pal_e['InfStc.1358']
+        _append_detached_entry(out, bk, eo_t, old_t, tex_grp, pix, 0x440)
+        _append_detached_entry(out, bk, eo_p, old_p, pal_grp, pal, 0x240, pfmt=pfmt, ncols=256)
 
     struct.pack_into('>I', out, 0x08, len(out))
     n = verify_strict_nw4r(out, out_path.name)
@@ -216,11 +251,13 @@ def main() -> None:
     ap.add_argument('--stock-in', type=Path, required=True)
     ap.add_argument('--stock-out', type=Path, required=True)
     ap.add_argument('--include-dp', action='store_true')
+    ap.add_argument('--include-rgx', action='store_true')
+    ap.add_argument('--only-rgx', action='store_true')
     ap.add_argument('--repo-root', type=Path, default=Path(__file__).resolve().parent.parent)
     args = ap.parse_args()
 
-    patch_csp_brres(args.csp_in, args.csp_out, args.repo_root, args.include_dp)
-    patch_stock_brres(args.stock_in, args.stock_out, args.repo_root, args.include_dp)
+    patch_csp_brres(args.csp_in, args.csp_out, args.repo_root, args.include_dp, args.include_rgx, args.only_rgx)
+    patch_stock_brres(args.stock_in, args.stock_out, args.repo_root, args.include_dp, args.include_rgx, args.only_rgx)
 
 
 if __name__ == '__main__':
